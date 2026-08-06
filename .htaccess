@@ -1,0 +1,24 @@
+# MoroGames — hardening estático (cPanel)
+# La autenticación HTTP Basic se configura idealmente con Directory Privacy
+# (cPanel escribe AuthType / AuthUserFile). Este archivo complementa esa protección.
+
+Options -Indexes
+
+# Forzar HTTPS (comentar si el host ya redirige o usás solo HTTP en pruebas)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- Auth manual (alternativa a Directory Privacy) ---
+# AuthType Basic
+# AuthName "MoroGames"
+# AuthUserFile /home/USUARIO/.htpasswd_morogames
+# Require valid-user

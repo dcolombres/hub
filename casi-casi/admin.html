@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casi-Casi | Administración</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="../shared/icons.css">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="../shared/mode.js"></script>
+</head>
+<body>
+    <header>
+        <h1><span class="mg-ico mg-ico-cog" style="background:#fff;"></span> Administración</h1>
+        <nav style="display: flex; align-items: center; gap: 0.5rem;">
+            <button id="toggle-help" class="mg-icon-btn" title="Ayuda" aria-label="Ayuda"><span class="mg-ico mg-ico-help"></span></button>
+            <button id="toggle-fullscreen" class="mg-icon-btn" title="Pantalla Completa" aria-label="Pantalla completa"><span class="mg-ico mg-ico-fullscreen"></span></button>
+            <a href="../index.html" class="mg-icon-btn" title="Volver al Hub" aria-label="Volver al Hub"><span class="mg-ico mg-ico-home"></span></a>
+            <a href="index.html">Juego</a>
+            <a href="admin.html" class="active">Administración</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 95%;">
+        <section id="login-section" class="card" style="max-width: 400px; margin: 2rem auto; text-align: center;">
+            <h2 style="margin-bottom: 1rem;">Acceso Restringido</h2>
+            <p style="color: var(--on-surface-variant); margin-bottom: 1.5rem;">Ingresa la contraseña para gestionar las preguntas.</p>
+            <input type="password" id="admin-pass" placeholder="Contraseña" style="margin-bottom: 1.5rem;">
+            <button id="login-btn" class="btn-primary" style="width: 100%;">Entrar</button>
+        </section>
+
+        <section id="admin-panel" class="hidden">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;">
+                <div class="card" style="margin-bottom: 0;">
+                    <h2 style="margin-bottom: 1.5rem;">Gestión de Base de Datos</h2>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                        <button id="export-btn" class="btn-success">Exportar JSON 📤</button>
+                        <button id="export-csv-btn" class="btn-success">Exportar CSV 📤</button>
+                        
+                        <button id="import-btn" class="btn-primary" onclick="document.getElementById('file-input').click()">Importar JSON 📥</button>
+                        <input type="file" id="file-input" class="hidden" accept=".json">
+                        
+                        <button id="import-legacy-btn" class="btn-primary" onclick="document.getElementById('legacy-input').click()">Importar CSV 📥</button>
+                        <input type="file" id="legacy-input" class="hidden" accept=".csv">
+                        
+                        <button id="reset-db-btn" class="btn-danger">Reset Base de Datos 🗑️</button>
+                    </div>
+                    <p id="db-stats" style="font-weight: 800; color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em;"></p>
+                </div>
+
+                <div class="card" style="margin-bottom: 0;">
+                    <h2 style="margin-bottom: 1.5rem;">Récords y Puntajes</h2>
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <button class="btn-tab" id="tab-fixed" onclick="showAdminScores('fixed-10')">Carrera</button>
+                        <button class="btn-tab" id="tab-collector" onclick="showAdminScores('collector')">Colección</button>
+                        <button class="btn-tab" id="tab-plusminus" onclick="showAdminScores('plusminus')">Minus</button>
+                    </div>
+                    <div id="admin-scores-list" style="max-height: 200px; overflow-y: auto; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <!-- Admin scores injected here -->
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <button id="export-scores-btn" class="btn-success" style="padding: 0.5rem; font-size: 0.85rem;">Exportar Récords 📤</button>
+                        <button id="import-scores-btn" class="btn-primary" style="padding: 0.5rem; font-size: 0.85rem;" onclick="document.getElementById('scores-file-input').click()">Importar Récords 📥</button>
+                        <input type="file" id="scores-file-input" class="hidden" accept=".json">
+                    </div>
+                    <button id="reset-scores-btn" class="btn-danger" style="width: 100%; padding: 0.5rem;">Borrar Récords Seleccionados 🗑️</button>
+                </div>
+            </div>
+
+
+            <div class="card mg-backup-panel" style="margin-top: 1.5rem;">
+                <h2 style="margin-bottom: 0.75rem;">Backup / Exportar</h2>
+                <p class="web-only" style="color: var(--on-surface-variant); font-size: 0.9rem; margin-bottom: 1rem;">
+                    En la web, los cambios viven en este navegador hasta que exportés.
+                    Descargá <code>db.js</code> y <code>records.js</code> y reemplazalos en el servidor (cPanel File Manager).
+                </p>
+                <p class="portable-only" style="color: var(--on-surface-variant); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Los datos viajan en <code>db.js</code> y <code>records.js</code>. El cache del navegador se fusiona al abrir.
+                    Vinculá esta carpeta (Chrome/Edge) para auto-guardar en el USB.
+                </p>
+                <p id="cc-link-status" class="portable-only" style="font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem;">Estado: …</p>
+                <div class="mg-backup-actions">
+                    <button id="btn-sync-usb" class="btn-success web-only"><span class="mg-ico mg-ico-download" style="background:currentColor"></span> Descargar db.js + records.js</button>
+                    <button id="btn-link-folder" class="btn-primary portable-only">Vincular carpeta</button>
+                    <button id="btn-sync-usb-portable" class="btn-success portable-only">Sincronizar todo al USB</button>
+                    <button id="btn-reload-records-js" class="btn-primary">Recargar desde records.js</button>
+                    <button id="btn-unlink-folder" class="btn-danger portable-only">Desvincular</button>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3>Preguntas en el Banco</h3>
+                    <button id="add-q-btn" class="btn-primary" style="font-size: 1rem; padding: 0.75rem 1.5rem;">➕ Nueva Pregunta</button>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                    <input type="text" id="search-q" placeholder="Buscar por texto..." style="flex: 2;">
+                    <select id="filter-cat" style="flex: 1;">
+                        <option value="">Categorías</option>
+                        <option value="Geografia">Geografia</option>
+                        <option value="Historia">Historia</option>
+                        <option value="Ciencia">Ciencia</option>
+                        <option value="Cultura Pop">Cultura Pop</option>
+                        <option value="Deporte">Deporte</option>
+                        <option value="Naturaleza">Naturaleza</option>
+                    </select>
+                    <select id="filter-type" style="flex: 1;">
+                        <option value="">Tipos</option>
+                        <option value="Aproximacion">Aproximacion</option>
+                        <option value="Mas-Menos">Mas-Menos</option>
+                        <option value="Indicios">Indicios</option>
+                        <option value="Graficos">Graficos</option>
+                    </select>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th class="col-id">ID</th>
+                                <th class="col-cat">Categoría</th>
+                                <th class="col-type">Tipo</th>
+                                <th class="col-text">Pregunta</th>
+                                <th class="col-ans">Respuesta</th>
+                                <th class="col-actions">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="questions-list">
+                            <!-- Questions rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 650px;">
+            <div class="modal-header" style="background-color: var(--ink); display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+                    <span style="font-size: 1.8rem;">⚙️</span>
+                    <h3 style="color: white; font-size: 1.4rem; margin: 0;">Ayuda de Administración</h3>
+                </div>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.8rem; font-weight: 500; margin-top: 0.25rem;">Guía para la gestión del banco de preguntas y récords</p>
+            </div>
+            <div class="modal-body" style="padding: 2rem; overflow-y: auto; max-height: 60vh; display: flex; flex-direction: column; gap: 1.25rem;">
+                
+                <!-- Importación / Exportación -->
+                <div class="card" style="margin: 0; padding: 1.25rem; border-color: var(--ink);">
+                    <h4 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>📥</span> Gestión de Archivos
+                    </h4>
+                    <p style="font-size: 0.85rem; line-height: 1.45; color: var(--on-surface-variant); margin-bottom: 0.5rem;">
+                        Podés exportar JSON/CSV para editar. Para publicar en el servidor usá <strong>Backup / Exportar</strong> (<code>db.js</code> / <code>records.js</code>). Formatos de intercambio:
+                    </p>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.8rem; padding-left: 0.5rem;">
+                        <li>📂 <strong>JSON (Completo):</strong> Recomendado para respaldar toda la estructura interna de la base de datos sin pérdidas.</li>
+                        <li>📊 <strong>CSV (Planilla):</strong> Ideal para editar preguntas de forma masiva en Excel o Google Sheets. Admite columnas de tolerancia, información y valor de referencia.</li>
+                    </ul>
+                </div>
+                
+
+                <div class="card portable-only" style="margin: 0; padding: 1.25rem; border-color: var(--ink);">
+                    <h4 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 0.5rem;">Pendrive / Backup</h4>
+                    <p style="font-size: 0.85rem; line-height: 1.45; color: var(--on-surface-variant); margin-bottom: 0.5rem;">
+                        Los datos reales viajan en <code>db.js</code> (preguntas) y <code>records.js</code> (ranking). El navegador solo guarda un cache local.
+                    </p>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.8rem; padding-left: 0.5rem;">
+                        <li><strong>Vincular carpeta:</strong> elegí la carpeta que contiene <code>index.html</code> (Chrome/Edge).</li>
+                        <li><strong>Sincronizar todo al USB:</strong> escribe <code>db.js</code> y <code>records.js</code> en el pendrive.</li>
+                        <li><strong>Reset Base de Datos:</strong> borra el cache de esta PC y recarga desde <code>db.js</code>.</li>
+                    </ul>
+                </div>
+
+                <div class="card web-only" style="margin: 0; padding: 1.25rem; border-color: var(--ink);">
+                    <h4 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 0.5rem;">Backup web</h4>
+                    <p style="font-size: 0.85rem; line-height: 1.45; color: var(--on-surface-variant); margin-bottom: 0.5rem;">
+                        Descargá <code>db.js</code> y <code>records.js</code> y reemplazalos en el hosting (cPanel). Los scores de jugadores quedan en cada navegador.
+                    </p>
+                </div>
+
+                <!-- Tipos de Pregunta -->
+                <div class="card" style="margin: 0; padding: 1.25rem; border-color: var(--ink);">
+                    <h4 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>📝</span> Tipos de Retos y Campos
+                    </h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.8rem;">
+                        <li style="border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.4rem;">
+                            📏 <strong>Aproximación:</strong> Preguntas numéricas. Requiere una respuesta exacta y un rango de **Tolerancia** (ej. Respuesta: 1000, Tolerancia: 100).
+                        </li>
+                        <li style="border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.4rem;">
+                            ⚖️ <strong>Más-Menos:</strong> Desafíos binarios. Requiere seleccionar si la respuesta correcta es **Mayor** o **Menor** con respecto a una premisa de referencia.
+                        </li>
+                        <li>
+                            📖 <strong>Indicios / Gráficos:</strong> Desafíos de texto. El jugador debe escribir su respuesta en un campo de texto; el sistema validará la coincidencia exacta sin distinguir mayúsculas ni espacios iniciales/finales.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer" style="background: var(--background); border-top: var(--border-width) solid var(--ink);">
+                <button onclick="document.getElementById('help-modal').style.display='none'" class="btn-primary" style="width: 100%; padding: 0.75rem; border-radius: 8px;">Entendido 👍</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Scores Modal -->
+    <div id="import-scores-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header" style="background-color: var(--ink);">
+                <h3 style="color: white;">📥 Importar Récords</h3>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center;">
+                <p style="font-weight: 700; font-size: 1rem; color: var(--ink);">Se ha cargado un archivo de récords válido.</p>
+                <p style="color: var(--on-surface-variant); font-size: 0.9rem;">¿Cómo deseas procesar los nuevos récords?</p>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem; width: 100%;">
+                    <button id="btn-merge-scores" class="btn-primary" style="width: 100%; font-size: 0.85rem;">Fusionar y Actualizar (Recomendado)</button>
+                    <button id="btn-replace-scores" class="btn-warning" style="width: 100%; font-size: 0.85rem;">Reemplazar Existentes</button>
+                    <button id="btn-cancel-import" class="btn-secondary" style="width: 100%; font-size: 0.85rem;">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Edit Modal -->
+    <div id="edit-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header" style="background-color: var(--ink);">
+                <h3 id="edit-title">Editar Pregunta</h3>
+            </div>
+            
+            <div class="modal-body" style="padding: 1.5rem;">
+                <form id="edit-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <input type="hidden" id="edit-id">
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem; display: block;">📂 Categoría</label>
+                            <select id="edit-cat" required style="width: 100%;">
+                                <option value="Geografia">Geografia</option>
+                                <option value="Historia">Historia</option>
+                                <option value="Ciencia">Ciencia</option>
+                                <option value="Cultura Pop">Cultura Pop</option>
+                                <option value="Deporte">Deporte</option>
+                                <option value="Naturaleza">Naturaleza</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem; display: block;">🎯 Tipo de Reto</label>
+                            <select id="edit-type" required onchange="updateFormFields()" style="width: 100%;">
+                                <option value="Aproximacion">Aproximacion</option>
+                                <option value="Mas-Menos">Mas-Menos</option>
+                                <option value="Indicios">Indicios</option>
+                                <option value="Graficos">Graficos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem; display: block;">❓ Pregunta (Requerido *)</label>
+                        <textarea id="edit-text" rows="3" required placeholder="Escribe la pregunta aquí..."></textarea>
+                    </div>
+
+                    <div id="fields-aproximacion">
+                        <label style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem; display: block;">🔢 Respuesta Numérica (Requerido *)</label>
+                        <input type="number" id="edit-ans-num" step="any" placeholder="ej: 2500000">
+                        <label style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-top: 0.5rem; margin-bottom: 0.25rem; display: block;">📊 Tolerancia (Requerido *)</label>
+                        <input type="number" id="edit-tolerance" step="any" placeholder="ej: 100000">
+                    </div>
+
+                    <div id="fields-masmenos" class="hidden">
+                        <label style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem; display: block;">⚖️ Respuesta Correcta</label>
+                        <select id="edit-ans-mm" style="width: 100%;">
+                            <option value="mayor">Mayor</option>
+                            <option value="menor">Menor</option>
+                        </select>
+                        <label style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-top: 0.5rem; margin-bottom: 0.25rem; display: block;">💡 Valor Real para Referencia (Requerido *)</label>
+                        <input type="text" id="edit-real" placeholder="ej: 500 millones de habitantes">
+                    </div>
+
+                    <div id="fields-text" class="hidden">
+                        <label style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem; display: block;">✏️ Respuesta (Requerido *)</label>
+                        <input type="text" id="edit-ans-text" placeholder="ej: París">
+                    </div>
+
+                    <div>
+                        <label style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem; display: block;">📝 Información de Feedback (Opcional)</label>
+                        <textarea id="edit-info" rows="2" placeholder="Información adicional que verá el jugador..."></textarea>
+                    </div>
+
+                    <div style="margin-top: 1rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                        <button type="button" class="btn-secondary" onclick="document.getElementById('edit-modal').style.display='none'">Cancelar</button>
+                        <button type="submit" class="btn-primary">✅ Guardar Pregunta</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="records.js"></script>
+    <script src="utils.js"></script>
+    <script src="fs-helper.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

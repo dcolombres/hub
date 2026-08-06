@@ -1,0 +1,316 @@
+/**
+ * MoroGames — shell común: tipografía, header sticky, botones Hub, modales base.
+ * Incluir también tokens.css e icons.css desde el HTML.
+ */
+
+html {
+  font-family: var(--mg-font);
+}
+
+.mg-brand,
+.mg-display {
+  font-family: var(--mg-display);
+  letter-spacing: -0.03em;
+}
+
+/* —— Floating / header actions (Hub, Help, Admin) —— */
+.mg-float-actions {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mg-icon-btn,
+a.mg-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--mg-btn-secondary-border, rgba(148, 163, 184, 0.25));
+  background: var(--mg-card, rgba(16, 26, 46, 0.85));
+  color: var(--mg-ink, #e8eefc);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--mg-shadow);
+  transition: border-color var(--mg-transition), color var(--mg-transition), transform var(--mg-transition);
+  backdrop-filter: blur(10px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mg-icon-btn:hover,
+a.mg-icon-btn:hover {
+  border-color: var(--mg-accent);
+  color: var(--mg-accent);
+  transform: translateY(-1px);
+}
+
+.mg-icon-btn svg,
+.mg-icon-btn .mg-ico {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+}
+
+/* Variante para headers claros (casi-casi, tq light) */
+.mg-icon-btn--light {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+  box-shadow: 2px 2px 0 0 #0f172a;
+}
+
+.mg-icon-btn--light:hover {
+  border-color: var(--mg-accent);
+  color: var(--mg-accent);
+}
+
+/* —— Botones tipados —— */
+.mg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--mg-font);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--mg-radius-sm);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter var(--mg-transition), transform 0.15s;
+}
+
+.mg-btn:active {
+  transform: scale(0.98);
+}
+
+.mg-btn--primary {
+  background: var(--mg-btn-bg);
+  color: var(--mg-btn-fg);
+}
+
+.mg-btn--primary:hover {
+  filter: brightness(1.08);
+}
+
+.mg-btn--secondary {
+  background: var(--mg-btn-secondary-bg);
+  color: var(--mg-btn-secondary-fg);
+  border: 1px solid var(--mg-btn-secondary-border);
+}
+
+.mg-btn--secondary:hover {
+  border-color: var(--mg-accent);
+  color: var(--mg-ink, inherit);
+}
+
+.mg-btn--ghost {
+  background: transparent;
+  color: var(--mg-muted);
+  border: 1px solid var(--mg-line);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--mg-radius-pill);
+}
+
+/* —— Header sticky genérico (admin / juegos con barra) —— */
+.mg-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  backdrop-filter: blur(14px);
+  background: rgba(7, 13, 24, 0.72);
+  border-bottom: 1px solid var(--mg-line);
+  font-family: var(--mg-font);
+}
+
+.mg-topbar__brand {
+  font-family: var(--mg-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--mg-ink);
+  text-decoration: none;
+  letter-spacing: -0.04em;
+}
+
+.mg-topbar__brand span {
+  color: var(--mg-accent);
+}
+
+.mg-topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.mg-topbar__nav a:not(.mg-icon-btn) {
+  color: var(--mg-muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--mg-radius-pill);
+  border: 1px solid transparent;
+}
+
+.mg-topbar__nav a:not(.mg-icon-btn):hover,
+.mg-topbar__nav a.active {
+  color: var(--mg-ink);
+  border-color: var(--mg-line);
+}
+
+/* —— Modal base —— */
+.mg-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(4, 8, 16, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.mg-modal-overlay.open,
+.mg-modal-overlay.is-open {
+  display: flex;
+}
+
+.mg-modal-card {
+  width: min(820px, 100%);
+  max-height: min(90vh, 900px);
+  overflow: auto;
+  background: linear-gradient(180deg, #121c30 0%, #0c1526 100%);
+  border: 1px solid var(--mg-line);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+  color: var(--mg-ink);
+  font-family: var(--mg-font);
+}
+
+.mg-modal-card header {
+  padding: 1.15rem 1.5rem 0.95rem;
+  border-bottom: 1px solid var(--mg-line);
+}
+
+.mg-modal-card header h2 {
+  font-family: var(--mg-display);
+  font-size: 1.28rem;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.mg-modal-card header p {
+  color: var(--mg-muted);
+  font-size: 0.86rem;
+  margin-top: 0.3rem;
+  line-height: 1.4;
+}
+
+.mg-modal-card .mg-modal-body {
+  padding: 1rem 1.5rem 1.25rem;
+}
+
+/* —— Admin login card —— */
+.mg-admin-login {
+  max-width: 420px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border-radius: var(--mg-radius);
+  border: 1px solid var(--mg-line);
+  background: var(--mg-card);
+  text-align: center;
+  font-family: var(--mg-font);
+}
+
+.mg-admin-login h1,
+.mg-admin-login h2 {
+  font-family: var(--mg-display);
+  margin-bottom: 0.5rem;
+}
+
+.mg-admin-login p {
+  color: var(--mg-muted);
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.mg-admin-login input[type="password"],
+.mg-admin-login input[type="text"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--mg-radius-sm);
+  border: 1px solid var(--mg-line);
+  background: rgba(7, 13, 24, 0.6);
+  color: var(--mg-ink);
+  font: inherit;
+  margin-bottom: 1rem;
+}
+
+/* —— Backup panel labels —— */
+.mg-backup-panel h2,
+.mg-backup-panel h3 {
+  font-family: var(--mg-display);
+  letter-spacing: -0.02em;
+}
+
+.mg-backup-panel .mg-backup-hint {
+  color: var(--mg-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+
+.mg-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Visibilidad por modo (refuerzo CSS) */
+html[data-morogames-mode="web"] .portable-only {
+  display: none !important;
+}
+
+html[data-morogames-mode="portable"] .web-only {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .mg-float-actions {
+    top: 0.65rem;
+    right: 0.65rem;
+    gap: 0.35rem;
+  }
+
+  .mg-icon-btn,
+  a.mg-icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+  }
+
+  .mg-topbar {
+    padding: 0.65rem 0.75rem;
+  }
+}

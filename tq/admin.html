@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutti Quanti - Administración</title>
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="../shared/icons.css">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="assets/icons-offline.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="../shared/mode.js"></script>
+</head>
+<body>
+    <div id="admin-app" class="container">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                    <a href="../index.html" class="mg-icon-btn mg-icon-btn--light" title="Volver al Hub" aria-label="Hub"><span class="mg-ico mg-ico-home"></span></a>
+                    <a href="index.html" class="btn-primary" style="background: var(--accent-color);">Volver al Juego</a>
+                </div>
+                <h1 style="margin: 0;">Panel de Control</h1>
+                <div id="save-indicator" class="badge badge-level" style="display: none;">Guardado local</div>
+            </div>
+        </header>
+
+        <nav class="admin-nav">
+            <button data-tab="config" class="active"><i class="fas fa-cog"></i> Configuración</button>
+            <button data-tab="categories"><i class="fas fa-tags"></i> Categorías</button>
+            <button data-tab="words"><i class="fas fa-font"></i> Palabras</button>
+            <button data-tab="stats"><i class="fas fa-chart-bar"></i> Estadísticas</button>
+            <button data-tab="ranking"><i class="fas fa-trophy"></i> Ranking</button>
+            <button data-tab="backup"><i class="fas fa-database"></i> Backup</button>
+        </nav>
+
+        <!-- Pestaña Configuración -->
+        <section id="tab-config" class="tab-content active">
+            <h2>Configuración General</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Tiempo por ronda (segundos)</label>
+                    <input type="number" id="cfg-tiempo" min="30" max="600">
+                </div>
+                <div class="form-group">
+                    <label>Letras Anuladas (separadas por coma)</label>
+                    <input type="text" id="cfg-letras" placeholder="Ñ, W, X">
+                </div>
+                <div class="form-group">
+                    <label>Puntos por correcta</label>
+                    <input type="number" id="cfg-pts-ok">
+                </div>
+                <div class="form-group">
+                    <label>Puntos por incorrecta</label>
+                    <input type="number" id="cfg-pts-err">
+                </div>
+            </div>
+            
+            <h3>Personalización Visual</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Color Primario</label>
+                    <input type="color" id="cfg-col-prim">
+                </div>
+                <div class="form-group">
+                    <label>Color Secundario</label>
+                    <input type="color" id="cfg-col-sec">
+                </div>
+                <div class="form-group">
+                    <label>Color Magenta (Botones)</label>
+                    <input type="color" id="cfg-col-mag">
+                </div>
+                <div class="form-group">
+                    <label>Color de Fondo</label>
+                    <input type="color" id="cfg-col-bg">
+                </div>
+            </div>
+            <button id="btn-save-config" class="btn-magenta"><i class="fas fa-save"></i> Guardar Configuración</button>
+        </section>
+
+        <!-- Pestaña Categorías -->
+        <section id="tab-categories" class="tab-content">
+            <nav class="sub-nav">
+                <button data-subtab="subcats" class="active"><i class="fas fa-list"></i> Subcategorías</button>
+                <button data-subtab="levels"><i class="fas fa-layer-group"></i> Niveles</button>
+                <button data-subtab="modes"><i class="fas fa-gamepad"></i> Modos de Juego</button>
+            </nav>
+
+            <!-- Sub-pestaña Subcategorías (Activa por defecto) -->
+            <div id="subtab-subcats" class="sub-tab-content active">
+                <div class="admin-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <h2>Gestión de Subcategorías</h2>
+                            <p style="color: #666; font-size: 14px;">Aquí gestionas los grupos de palabras (ej: Próceres, Colores)</p>
+                        </div>
+                        <button id="btn-add-subcategory" class="btn-magenta"><i class="fas fa-plus"></i> Nueva Subcategoría</button>
+                    </div>
+                    <div class="filters" style="margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+                        <div class="form-group">
+                            <label>Filtrar por Modo</label>
+                            <select id="filter-subcat-mode"><option value="">Todos los Modos</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Filtrar por Nivel</label>
+                            <select id="filter-subcat-level"><option value="">Todos los Niveles</option></select>
+                        </div>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Ruta (Modo > Nivel)</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subcategory-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña Niveles -->
+            <div id="subtab-levels" class="sub-tab-content">
+                <div class="admin-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <h2>Niveles Maestros</h2>
+                            <p style="color: #666; font-size: 14px;">Define los niveles generales (ej: Nivel 1, Argentina, Deportes)</p>
+                        </div>
+                        <button id="btn-add-level" class="btn-magenta"><i class="fas fa-plus"></i> Nuevo Nivel</button>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre del Nivel</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="level-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña Modos -->
+            <div id="subtab-modes" class="sub-tab-content">
+                <div class="admin-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <h2>Modos de Juego</h2>
+                            <p style="color: #666; font-size: 14px;">Configura los modos principales (Clásico, Expansión...)</p>
+                        </div>
+                        <button id="btn-add-category" class="btn-magenta"><i class="fas fa-plus"></i> Nuevo Modo</button>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="category-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pestaña Palabras -->
+        <section id="tab-words" class="tab-content">
+            <div style="display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Base de Datos de Palabras</h2>
+                <div>
+                    <button id="btn-mass-load" class="btn-primary"><i class="fas fa-file-import"></i> Carga Masiva</button>
+                    <button id="btn-add-word" class="btn-magenta"><i class="fas fa-plus"></i> Añadir Palabra</button>
+                </div>
+            </div>
+            <div class="filters" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px;">
+                <select id="filter-mode">
+                    <option value="">Todos los Modos</option>
+                </select>
+                <select id="filter-level">
+                    <option value="">Todos los Niveles</option>
+                </select>
+                <select id="filter-subcat">
+                    <option value="">Todas las Subcategorías</option>
+                </select>
+                <select id="filter-letter">
+                    <option value="">Todas las letras</option>
+                </select>
+                <input type="text" id="search-word" placeholder="Buscar palabra...">
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Palabra</th>
+                        <th>Letra</th>
+                        <th>Ruta (Modo > Nivel > Sub)</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="word-table-body"></tbody>
+            </table>
+        </section>
+
+        <!-- Pestaña Estadísticas -->
+        <section id="tab-stats" class="tab-content">
+            <h2>Estadísticas de Juego</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="stat-total-games">0</h3>
+                    <p>Partidas jugadas</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-avg-score">0</h3>
+                    <p>Puntuación Media</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-total-words">0</h3>
+                    <p>Palabras en BD</p>
+                </div>
+            </div>
+            <canvas id="statsChart" style="margin-top: 30px;"></canvas>
+        </section>
+
+        <!-- Pestaña Ranking -->
+        <section id="tab-ranking" class="tab-content">
+            <div style="display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                    <h2>Ranking 10x100</h2>
+                    <p style="color: #666; font-size: 14px;">Los records viajan en <code>records.js</code> con el pendrive. El cache del navegador se fusiona al abrir.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button id="btn-import-from-json" class="btn-primary" style="background: #10b981;"><i class="fas fa-file-import"></i> Recargar desde records.js</button>
+                    <button id="btn-clear-ranking" class="btn-magenta" style="background: red;"><i class="fas fa-trash-alt"></i> Borrar Todo</button>
+                    <button id="btn-export-ranking" class="btn-primary"><i class="fas fa-save"></i> Guardar en records.js</button>
+                </div>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Jugador</th>
+                        <th>Puntos</th>
+                        <th>Fecha</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="ranking-admin-body">
+                    <!-- Dinámico -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Pestaña Backup -->
+        <section id="tab-backup" class="tab-content">
+            <h2>Backup / Exportar</h2>
+            <p class="web-only" style="color:#666; margin-bottom: 20px;">
+                En la web, descargá <code>db.js</code> y <code>records.js</code> y reemplazalos en el servidor (cPanel).
+                El ranking de jugadores vive en cada navegador hasta que re-subas <code>records.js</code>.
+            </p>
+            <p class="portable-only" style="color:#666; margin-bottom: 20px;">
+                Para que los cambios viajen con el pendrive, exportá o sincronizá <code>db.js</code> y <code>records.js</code>
+                en esta misma carpeta. El <strong>localStorage</strong> solo vive en cada PC/navegador.
+            </p>
+            <div class="backup-actions">
+                <div class="backup-card portable-only">
+                    <h3>Vincular carpeta USB</h3>
+                    <p>Enlazá esta carpeta (Chrome/Edge) para auto-guardar <code>db.js</code> y <code>records.js</code> en el pendrive.</p>
+                    <p id="fs-link-status" style="font-size: 13px; color: #666;">Estado: sin vincular</p>
+                    <button id="btn-link-folder" class="btn-primary">Vincular carpeta</button>
+                    <button id="btn-sync-pendrive" class="btn-magenta" style="margin-top:8px;">Sincronizar todo al USB</button>
+                </div>
+                <div class="backup-card">
+                    <h3>Exportar</h3>
+                    <p>Descargá <code>db.js</code> (reemplazá el del servidor/carpeta) o un backup JSON.</p>
+                    <button id="btn-export-dbjs" class="btn-magenta">Descargar db.js</button>
+                    <button id="btn-export-db" class="btn-primary" style="margin-top:8px;">Exportar JSON</button>
+                </div>
+                <div class="backup-card">
+                    <h3>Importar Datos</h3>
+                    <p>Subí un JSON o un <code>db.js</code> exportado para restaurar.</p>
+                    <input type="file" id="import-file" accept=".json,.js" style="display: none;">
+                    <button id="btn-import-trigger" class="btn-primary">Seleccionar Archivo</button>
+                </div>
+                <div class="backup-card">
+                    <h3>Reset</h3>
+                    <p style="color: red;">Borra el cache local y vuelve a cargar <code>db.js</code> del servidor/carpeta.</p>
+                    <button id="btn-reset-db" class="btn-magenta" style="background: red;">Reset Completo</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Editar Palabra/Categoría -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-modal">&times;</span>
+            <h2 id="edit-modal-title">Editar</h2>
+            <div id="edit-modal-body" class="form-grid" style="grid-template-columns: 1fr;">
+                <!-- Dinámico -->
+            </div>
+            <div style="margin-top: 20px; text-align: right;">
+                <button id="btn-save-edit" class="btn-magenta">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="db.js"></script>
+    <script src="records.js"></script>
+    <script src="utils.js"></script>
+    <script src="fs-helper.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

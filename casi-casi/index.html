@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casi-Casi | El Juego de Mesa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="../shared/icons.css">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="../shared/mode.js"></script>
+</head>
+<body>
+    <header>
+        <img src="casi-casi_logo.png" alt="Casi-Casi Logo" style="height: 30px; width: auto;">
+        <nav style="display: flex; align-items: center; gap: 0.5rem;">
+            <div id="category-references" style="display: flex; gap: 0.5rem;"></div>
+            <button id="toggle-scores" class="mg-icon-btn mg-icon-btn--light" title="Puntajes Máximos" aria-label="Puntajes"><span class="mg-ico mg-ico-trophy"></span></button>
+            <button id="toggle-help" class="mg-icon-btn mg-icon-btn--light" title="Ayuda" aria-label="Ayuda"><span class="mg-ico mg-ico-help"></span></button>
+            <button id="toggle-fullscreen" class="mg-icon-btn mg-icon-btn--light" title="Pantalla Completa" aria-label="Pantalla completa"><span class="mg-ico mg-ico-fullscreen"></span></button>
+            <a href="../index.html" class="mg-icon-btn mg-icon-btn--light" title="Volver al Hub" aria-label="Volver al Hub"><span class="mg-ico mg-ico-home"></span></a>
+            <a href="index.html">Juego</a>
+            <a href="admin.html">Administración</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Setup Screen -->
+        <section id="setup-screen" class="card" style="max-width: 900px;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="font-size: 2rem;">Nueva Partida</h2>
+                <p style="color: var(--on-surface-variant);">Configurá los detalles para comenzar el desafío.</p>
+            </div>
+            
+            <div id="setup-content" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: start;">
+                <!-- Left Column: Config -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7;">⚙️ Configuración</h3>
+                    
+                    <div class="input-group">
+                        <label style="font-size: 0.85rem; font-weight: 700; color: var(--on-surface-variant); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.5rem;">Jugadores:</label>
+                        <select id="num-players">
+                            <option value="1" selected>1 Jugador</option>
+                            <option value="2" >2 Jugadores</option>
+                            <option value="3">3 Jugadores</option>
+                            <option value="4">4 Jugadores</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label style="font-size: 0.85rem; font-weight: 700; color: var(--on-surface-variant); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.5rem;">Modalidad:</label>
+                        <select id="game-mode">
+                            <option value="fixed-10">Carrera (10 Preguntas)</option>
+                            <option value="collector">Coleccionista (6 Tarjetas)</option>
+                            <option value="plusminus">Plus-Minus (Dados + Intentos)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <button id="start-game-btn" class="btn-primary" style="padding: 1rem;">Comenzar Juego</button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Player Names -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7;">👤 Nombres</h3>
+                    <div id="player-names-container" style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+                        <!-- Dynamic player names -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="hidden">
+            <div id="game-info" class="card" style="text-align: center;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <div id="game-mode-badge" style="display: inline-block; padding: 0.4rem 1.2rem; border: var(--border-width) solid var(--ink); border-radius: 50px; background: var(--background); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; box-shadow: 2px 2px 0 0 var(--ink);">---</div>
+                    <div id="question-progress-container" class="hidden" style="text-align: right; display: flex; flex-direction: column; align-items: flex-end;">
+                        <span id="question-counter-text" style="font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6;">PREGUNTA 0/10</span>
+                        <div style="width: 120px; height: 8px; background: var(--background); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-top: 4px; box-shadow: 1px 1px 0 0 var(--ink);">
+                            <div id="question-progress-bar" style="width: 0%; height: 100%; background: var(--primary); transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="current-player-display" style="margin-bottom: 1.5rem;">
+                    <p style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary);">Turno de</p>
+                    <h3 id="active-player-name" style="font-size: 2.5rem; margin-top: 0.2rem;">---</h3>
+                </div>
+                <button id="next-question-btn" class="btn-primary" style="font-size: 1.2rem; padding: 1rem 3rem; border-radius: var(--border-radius-lg);">Siguiente Pregunta</button>
+            </div>
+
+            <div id="scoreboard-container" class="card">
+                <h3 style="margin-bottom: 1.5rem;">Tabla de Resultados</h3>
+                <div style="overflow-x: auto;">
+                    <table id="game-scoreboard">
+                        <thead>
+                            <tr>
+                                <th>Jugador</th>
+                                <th>Tarjetas</th>
+                                <th>Progreso</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scoreboard-body">
+                            <!-- Scoreboard rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Challenge Modal -->
+    <div id="challenge-modal" class="modal" style="display: none;">
+        <div class="modal-content" id="modal-theme-wrapper">
+            <div class="modal-header">
+                <div id="timer-bar-container">
+                    <div id="timer-bar"></div>
+                    <span id="timer-text">10s</span>
+                </div>
+                <h3 id="modal-category">Categoría</h3>
+                <p id="modal-type" class="question-type"></p>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Left Panel: Input -->
+                <div class="modal-panel-left">
+                    <div style="background: white; border: var(--border-width) solid var(--ink); border-radius: var(--border-radius); padding: 1rem; text-align: center; box-shadow: 3px 3px 0 0 var(--ink); margin-bottom: 0.5rem;">
+                        <p style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.25rem;">Turno de:</p>
+                        <p id="modal-active-player-name" style="font-weight: 800; font-size: 1.5rem; line-height: 1.1;"></p>
+                    </div>
+                    <div id="user-ans-display">0</div>
+                    <div id="challenge-input-container">
+                        <!-- Inputs vary by type -->
+                    </div>
+                </div>
+
+                <!-- Right Panel: Question & Feedback -->
+                <div class="modal-panel-right">
+                    <p id="modal-question"></p>
+                    
+                    <div id="challenge-feedback" class="hidden">
+                        <p id="feedback-text"></p>
+                        <div id="feedback-info"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="submit-answer-btn" class="btn-primary" style="width: 100%; padding: 1.2rem;">Enviar Respuesta</button>
+                <button id="close-modal-btn" class="btn-secondary hidden" style="width: 100%; padding: 1.2rem;">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Results Modal -->
+    <div id="results-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; text-align: center;">
+            <div class="modal-header" style="background-color: var(--primary);">
+                <div class="category-icon">🏆</div>
+                <h3>Resultados Finales</h3>
+            </div>
+            <div class="modal-body" style="padding: 2.5rem;">
+                <div id="winner-announcement" style="margin-bottom: 2rem;">
+                    <h2 id="final-winner-name" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 0.5rem;"></h2>
+                    <p id="final-winner-message" style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7;"></p>
+                </div>
+                
+                <div id="final-standings-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <!-- Player standing rows will be injected here -->
+                </div>
+            </div>
+            <div class="modal-footer" style="background: white; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%;">
+                <button onclick="location.reload()" class="btn-primary" style="width: 100%; padding: 1.2rem;">Volver a Jugar 🎮</button>
+                <button id="view-records-from-results" class="btn-success" style="width: 100%; padding: 1.2rem;">Ver Récords 🏆</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header" style="background-color: var(--ink); display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+                    <span style="font-size: 1.8rem;">📚</span>
+                    <h3 style="color: white; font-size: 1.5rem; margin: 0;">Manual del Jugador</h3>
+                </div>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.8rem; font-weight: 500; margin-top: 0.25rem;">Todo lo que necesitas saber para dominar Casi-Casi</p>
+            </div>
+            <div class="modal-body" style="padding: 2rem; overflow-y: auto; max-height: 65vh; display: flex; flex-direction: column; gap: 1.5rem;">
+                
+                <!-- Fila 1: Objetivo y Modalidades -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <!-- Objetivo -->
+                    <div class="card" style="margin: 0; padding: 1.5rem; background: #fafafa; border-color: var(--ink);">
+                        <h4 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>🎯</span> Objetivo del Juego
+                        </h4>
+                        <p style="font-size: 0.9rem; line-height: 1.5; color: var(--on-surface);">
+                            El reto consiste en responder preguntas de estimación y lógica para coleccionar las <strong>6 tarjetas de categorías</strong>.
+                            El jugador que consiga reunir todas las tarjetas o el que obtenga más puntos al final de la partida se coronará campeón.
+                        </p>
+                        <div style="margin-top: 1rem; padding: 0.75rem; background: #eff6ff; border: 1px dashed var(--primary); border-radius: 8px; font-size: 0.85rem; color: var(--primary-container); font-weight: 600;">
+                            ⏱️ ¡Cuidado con el reloj! Tienes exactamente 10 segundos por turno para enviar tu respuesta.
+                        </div>
+                    </div>
+                    
+                    <!-- Modalidades -->
+                    <div class="card" style="margin: 0; padding: 1.5rem; border-color: var(--ink);">
+                        <h4 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>🛠️</span> Modalidades de Juego
+                        </h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem; line-height: 1.4;">
+                            <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                                <span style="font-size: 1.1rem;">🏁</span>
+                                <div>
+                                    <strong>Carrera de 10:</strong> Una secuencia fija de 10 preguntas. Los puntos se asignan según tu precisión y los segundos restantes.
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                                <span style="font-size: 1.1rem;">💎</span>
+                                <div>
+                                    <strong>Coleccionista:</strong> Recibes preguntas solo de categorías que te falten. Gana el primero en conseguir las 6 tarjetas.
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                                <span style="font-size: 1.1rem;">🎲</span>
+                                <div>
+                                    <strong>Plus-Minus:</strong> Lanzas dos dados para ganar "vidas" (intentos) por pregunta. Cada vida restante sumará puntaje extra.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fila 2: Categorías de Preguntas -->
+                <div class="card" style="margin: 0; padding: 1.5rem; border-color: var(--ink);">
+                    <h4 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>📂</span> Las 6 Categorías del Saber
+                    </h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <!-- Geografia -->
+                        <div style="padding: 0.75rem; border: 2px solid var(--ink); border-radius: 8px; background: #eff6ff; box-shadow: 2px 2px 0 0 var(--ink); display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="font-size: 1.5rem;">🌍</span>
+                            <div>
+                                <strong style="color: #2563eb; display: block; font-size: 0.85rem;">Geografía</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">Capitales, distancias y picos</span>
+                            </div>
+                        </div>
+                        <!-- Historia -->
+                        <div style="padding: 0.75rem; border: 2px solid var(--ink); border-radius: 8px; background: #fff7ed; box-shadow: 2px 2px 0 0 var(--ink); display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="font-size: 1.5rem;">📜</span>
+                            <div>
+                                <strong style="color: #ea580c; display: block; font-size: 0.85rem;">Historia</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">Fechas, imperios y sucesos</span>
+                            </div>
+                        </div>
+                        <!-- Ciencia -->
+                        <div style="padding: 0.75rem; border: 2px solid var(--ink); border-radius: 8px; background: #faf5ff; box-shadow: 2px 2px 0 0 var(--ink); display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="font-size: 1.5rem;">🧪</span>
+                            <div>
+                                <strong style="color: #9333ea; display: block; font-size: 0.85rem;">Ciencia</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">Fórmula, astros y química</span>
+                            </div>
+                        </div>
+                        <!-- Cultura Pop -->
+                        <div style="padding: 0.75rem; border: 2px solid var(--ink); border-radius: 8px; background: #fdf2f8; box-shadow: 2px 2px 0 0 var(--ink); display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="font-size: 1.5rem;">🍿</span>
+                            <div>
+                                <strong style="color: #db2777; display: block; font-size: 0.85rem;">Cultura Pop</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">Cine, música y récords</span>
+                            </div>
+                        </div>
+                        <!-- Deporte -->
+                        <div style="padding: 0.75rem; border: 2px solid var(--ink); border-radius: 8px; background: #f0fdfa; box-shadow: 2px 2px 0 0 var(--ink); display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="font-size: 1.5rem;">🏆</span>
+                            <div>
+                                <strong style="color: #0d9488; display: block; font-size: 0.85rem;">Deporte</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">Juegos, canchas y marcas</span>
+                            </div>
+                        </div>
+                        <!-- Naturaleza -->
+                        <div style="padding: 0.75rem; border: 2px solid var(--ink); border-radius: 8px; background: #f0fdf4; box-shadow: 2px 2px 0 0 var(--ink); display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="font-size: 1.5rem;">🌿</span>
+                            <div>
+                                <strong style="color: #16a34a; display: block; font-size: 0.85rem;">Naturaleza</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">Fauna, flora y ecosistemas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fila 3: Sistema de Puntuación y Proximidad y Atajos -->
+                <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem;">
+                    <!-- Sistema de Puntuación -->
+                    <div class="card" style="margin: 0; padding: 1.5rem; border-color: var(--ink);">
+                        <h4 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>📊</span> Tolerancia y Escala de Precisión
+                        </h4>
+                        <p style="font-size: 0.85rem; margin-bottom: 1rem; color: var(--on-surface-variant);">
+                            En las preguntas numéricas de <strong>Aproximación</strong>, tu respuesta es correcta si entra en el rango de tolerancia. Dependiendo de qué tan cerca te quedes, recibirás un feedback diferente y puntos de precisión:
+                        </p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.8rem;">
+                            <div style="padding: 0.5rem; border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 6px; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="font-size: 1.2rem;">🎯</span>
+                                <div><strong>Perfecto (0% error):</strong> +100 pts</div>
+                            </div>
+                            <div style="padding: 0.5rem; border: 1px solid #fef08a; background: #fefce8; border-radius: 6px; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="font-size: 1.2rem;">🔥</span>
+                                <div><strong>Caliente (&lt;15% error):</strong> +50 pts</div>
+                            </div>
+                            <div style="padding: 0.5rem; border: 1px solid #fed7aa; background: #fff7ed; border-radius: 6px; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="font-size: 1.2rem;">🌤️</span>
+                                <div><strong>Tibio (&lt;30% error):</strong> +20 pts</div>
+                            </div>
+                            <div style="padding: 0.5rem; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 6px; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="font-size: 1.2rem;">❄️</span>
+                                <div><strong>Frío (&ge;30% error):</strong> +10 pts</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Atajos de Teclado -->
+                    <div class="card" style="margin: 0; padding: 1.5rem; background: #fafafa; border-color: var(--ink);">
+                        <h4 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>⌨️</span> Atajos del Teclado
+                        </h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #ccc; padding-bottom: 0.25rem;">
+                                <span>Escribir Números</span>
+                                <kbd style="background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 4px; padding: 0.1rem 0.4rem; font-family: monospace; font-size: 0.75rem; box-shadow: 1px 1px 0 #94a3b8;">0 - 9</kbd>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #ccc; padding-bottom: 0.25rem;">
+                                <span>Borrar Dígito</span>
+                                <kbd style="background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 4px; padding: 0.1rem 0.4rem; font-family: monospace; font-size: 0.75rem; box-shadow: 1px 1px 0 #94a3b8;">Retroceso ⌫</kbd>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #ccc; padding-bottom: 0.25rem;">
+                                <span>Enviar / Continuar</span>
+                                <kbd style="background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 4px; padding: 0.1rem 0.4rem; font-family: monospace; font-size: 0.75rem; box-shadow: 1px 1px 0 #94a3b8;">Enter ↵</kbd>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.25rem;">
+                                <span>Cerrar Ventana</span>
+                                <kbd style="background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 4px; padding: 0.1rem 0.4rem; font-family: monospace; font-size: 0.75rem; box-shadow: 1px 1px 0 #94a3b8;">Esc</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card" style="margin: 0; padding: 1.25rem; border-color: var(--ink); background: #f8fafc;">
+                    <h4 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 0.5rem;">Datos y pendrive</h4>
+                    <p style="font-size: 0.85rem; line-height: 1.45; color: var(--on-surface-variant);">
+                        Los récords del Salón de la Fama se guardan en este navegador. El hub muestra también el <code>records.js</code> del servidor.
+                        Para publicar cambios: Admin → Backup / Exportar → descargar y subir al servidor.
+                    </p>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="background: var(--background); border-top: var(--border-width) solid var(--ink);">
+                <button onclick="document.getElementById('help-modal').style.display='none'" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; border-radius: var(--border-radius-lg);">¡Entendido, a jugar! 👍</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- High Scores Modal -->
+    <div id="scores-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 700px; border-radius: 15px; overflow: hidden;">
+            <div class="modal-header" style="background-color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem 1.5rem;">
+                <h2 style="color: white; font-size: 2.2rem; margin: 0; filter: drop-shadow(3px 3px 0px var(--primary)); text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">🏆 Salón de la Fama</h2>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; font-weight: 500; margin-top: 0.75rem; text-align: center;">Descubre a los maestros de Casi-Casi en cada modalidad de juego.</p>
+            </div>
+            <div class="modal-body" style="padding: 2rem; background: var(--background); display: flex; flex-direction: column; gap: 1.5rem;">
+                <div style="display: flex; gap: 0.75rem; margin-bottom: 1rem; justify-content: center; width: 100%;">
+                    <button class="btn-tab active" id="btn-tab-fixed-10" onclick="showScoreTab('fixed-10')" style="font-size: 0.9rem; padding: 0.8rem 1.5rem; border-radius: 8px;">🏁 Carrera</button>
+                    <button class="btn-tab" id="btn-tab-collector" onclick="showScoreTab('collector')" style="font-size: 0.9rem; padding: 0.8rem 1.5rem; border-radius: 8px;">💎 Colección</button>
+                    <button class="btn-tab" id="btn-tab-plusminus" onclick="showScoreTab('plusminus')" style="font-size: 0.9rem; padding: 0.8rem 1.5rem; border-radius: 8px;">🎲 Plus-Minus</button>
+                </div>
+                <div id="scores-list" style="display: flex; flex-direction: column; gap: 1rem; max-height: 450px; overflow-y: auto; padding-right: 0.5rem;">
+                    <!-- Scores injected here -->
+                </div>
+            </div>
+            <div class="modal-footer" style="background: white; border-top: var(--border-width) solid var(--ink); padding: 1.5rem 2rem;">
+                <button onclick="document.getElementById('scores-modal').style.display='none'" class="btn-primary" style="width: 100%; padding: 1.2rem; font-size: 1.1rem; border-radius: 10px;">Cerrar Salón de la Fama</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="records.js"></script>
+    <script src="utils.js"></script>
+    <script src="fs-helper.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

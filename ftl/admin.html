@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Find The Location</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="../shared/tokens.css"/>
+    <link rel="stylesheet" href="../shared/icons.css"/>
+    <link rel="stylesheet" href="../shared/shell.css"/>
+    <script src="../shared/mode.js"></script>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --primary: #2563eb;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --mg-accent: #d946ef;
+            --mg-font: "Outfit", system-ui, sans-serif;
+            --mg-display: "Syne", "Outfit", sans-serif;
+        }
+        body { font-family: var(--mg-font), system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 2rem; }
+        h1, h2 { font-family: var(--mg-display); }
+        .container { max-width: 1400px; margin: 0 auto; display: none; }
+        .login-box { max-width: 400px; margin: 100px auto; background: var(--card); padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); text-align: center; }
+        
+        h1 { color: var(--primary); }
+        .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        .card { background: var(--card); padding: 1.5rem; border-radius: 0.8rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid var(--border); margin-bottom: 2rem; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+        th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #f8fafc; font-weight: 600; }
+        td:nth-child(3) { font-weight: 700; color: var(--primary); }
+
+        input, select, textarea { width: 100%; padding: 0.6rem; margin-bottom: 1rem; border-radius: 0.4rem; border: 1px solid var(--border); box-sizing: border-box; }
+        .btn { background: var(--primary); color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 0.4rem; cursor: pointer; font-weight: 600; }
+        .btn-red { background: #ef4444; }
+        .btn-green { background: #10b981; }
+        .btn-orange { background: #f97316; }
+        .btn-small { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+        
+        .nav { margin-bottom: 2rem; display: flex; gap: 1rem; }
+        .nav a { text-decoration: none; color: var(--text); font-weight: 600; padding: 0.5rem 1rem; border-radius: 0.4rem; }
+        .nav a.active { background: var(--primary); color: white; }
+
+        .actions-bar { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+        .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 600; }
+        .badge-easy { background: #d1fae5; color: #065f46; }
+        .badge-med { background: #fef3c7; color: #92400e; }
+        .badge-hard { background: #fee2e2; color: #991b1b; }
+
+        .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1e293b; color: white; padding: 1rem 1.5rem; border-radius: 0.5rem; font-weight: 600; display: none; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .toast.show { display: block; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .overflow-table { overflow-x: auto; }
+        .no-records { text-align: center; padding: 2rem; color: #94a3b8; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen" class="login-box">
+        <h1>🔐 Admin Access</h1>
+        <p>Introduce la clave maestra</p>
+        <input type="password" id="admin-pass" placeholder="Clave..." onkeydown="if(event.key==='Enter') checkPass()">
+        <button class="btn" onclick="checkPass()">Entrar</button>
+    </div>
+
+    <div id="admin-container" class="container">
+        <div class="nav">
+            <a href="#" class="active" onclick="showTab('locs', this)">📍 Ubicaciones</a>
+            <a href="#" onclick="showTab('ranks', this)">🏆 Rankings</a>
+            <a href="#" onclick="showTab('backup', this)">Backup</a>
+            <a href="../index.html">Hub</a>
+            <a href="index.html">Juego</a>
+        </div>
+
+        <!-- Ubicaciones -->
+        <div id="tab-locs" class="tab-content">
+            <div class="grid">
+                <div class="card">
+                    <h2>Lista de Ubicaciones (<span id="count-locs">0</span>)</h2>
+                    <div style="max-height: 600px; overflow-y: auto;">
+                        <table id="table-locs">
+                            <thead>
+                                <tr><th>Nombre</th><th>Cat</th><th>Diff</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2 id="form-title">Añadir Nueva</h2>
+                    <input type="hidden" id="edit-index" value="-1">
+                    <label>Nombre</label>
+                    <input type="text" id="loc-name" placeholder="Ej: Torre de Pisa">
+                    <label>Latitud</label>
+                    <input type="number" step="any" id="loc-lat" placeholder="43.7229">
+                    <label>Longitud</label>
+                    <input type="number" step="any" id="loc-lng" placeholder="10.3966">
+                    <label>Categoría</label>
+                    <select id="loc-cat">
+                        <option>Capitales del mundo</option>
+                        <option>Monumentos famosos</option>
+                        <option>Maravillas naturales</option>
+                        <option>Lugares históricos</option>
+                        <option>Ciudades más pobladas</option>
+                    </select>
+                    <label>Dificultad</label>
+                    <select id="loc-diff">
+                        <option>Fácil</option>
+                        <option>Medio</option>
+                        <option>Difícil</option>
+                    </select>
+                    <button class="btn btn-green" onclick="saveLocation()">Guardar Ubicación</button>
+                    <button class="btn" style="background:#94a3b8; margin-top:0.5rem" onclick="resetForm()">Cancelar</button>
+                </div>
+            </div>
+            <div class="card" style="text-align:center">
+                <button class="btn btn-red" onclick="resetToDefaults()">⚠️ Restablecer Ubicaciones de Fábrica</button>
+            </div>
+        </div>
+
+        <!-- Rankings -->
+        <div id="tab-ranks" class="tab-content" style="display:none">
+            <div class="card">
+                <h2>🏆 Gestión de Rankings</h2>
+                <div class="actions-bar">
+                    <button class="btn btn-green" onclick="saveRecordsToFile()">💾 Guardar en records.js</button>
+                    <button class="btn btn-red" onclick="clearRanking()">🗑️ Borrar Todo el Ranking</button>
+                    <span id="rank-count" style="color:#64748b; font-size:0.9rem;"></span>
+                </div>
+
+                <div id="save-instructions" style="display:none; background:#eff6ff; border:1px solid #bfdbfe; border-radius:0.5rem; padding:1rem; margin-bottom:1rem; font-size:0.9rem;">
+                    <strong>📋 Para guardar el archivo:</strong><br>
+                    Se escribe o descarga <code>records.js</code> (formato del hub). Reemplazalo en la carpeta <code>ftl/</code> si hace falta.
+                </div>
+
+                <div class="overflow-table">
+                    <table id="table-ranks">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jugador</th>
+                                <th>Puntos</th>
+                                <th>Categoría</th>
+                                <th>Dificultad</th>
+                                <th>Rondas</th>
+                                <th>Fecha</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+        <!-- Backup -->
+        <div id="tab-backup" class="tab-content" style="display:none">
+            <div class="card mg-backup-panel">
+                <h2>Backup / Exportar</h2>
+                <p class="web-only" style="color:#64748b; margin-bottom:1rem; font-size:0.95rem;">
+                    Descargá <code>db.js</code> (ubicaciones) y <code>records.js</code> (ranking) y reemplazalos en el servidor vía cPanel.
+                </p>
+                <p class="portable-only" style="color:#64748b; margin-bottom:1rem; font-size:0.95rem;">
+                    Los datos viajan en <code>db.js</code> (ubicaciones) y <code>records.js</code> (ranking).
+                    Vinculá esta carpeta (Chrome/Edge) para auto-guardar en el USB.
+                </p>
+                <p id="ftl-link-status" class="portable-only" style="font-weight:600; margin-bottom:1rem;">Estado: …</p>
+                <div class="actions-bar mg-backup-actions">
+                    <button class="btn btn-green" onclick="syncAllToUSB()"><span class="mg-ico mg-ico-download" style="background:#fff"></span> Descargar / Sincronizar</button>
+                    <button class="btn portable-only" onclick="linkFolder()">Vincular carpeta</button>
+                    <button class="btn btn-orange" onclick="reloadFromFiles()">Recargar desde archivos</button>
+                    <button class="btn btn-red portable-only" onclick="unlinkFolder()">Desvincular</button>
+                </div>
+            </div>
+        </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="db.js"></script>
+<script src="records.js"></script>
+<script src="utils.js"></script>
+<script src="fs-helper.js"></script>
+<script>
+
+        const MASTER_PASS = "admin";
+        let locations = [];
+        let ranking = [];
+
+        async function bootAdmin() {
+            if (typeof MoroGamesMode !== 'undefined' && MoroGamesMode.applyModeToDom) {
+                MoroGamesMode.applyModeToDom();
+            }
+            if (typeof FTLUtils !== 'undefined') {
+                const db = await FTLUtils.loadDB();
+                locations = db.locations || [];
+                ranking = FTLUtils.loadRanking();
+            } else {
+                try {
+                    const raw = JSON.parse(localStorage.getItem('ftl_locations') || '[]');
+                    locations = Array.isArray(raw) ? raw : (raw.locations || []);
+                } catch (e) { locations = []; }
+                try {
+                    ranking = JSON.parse(localStorage.getItem('ftl_ranking') || '[]');
+                    if (!Array.isArray(ranking)) ranking = [];
+                } catch (e) { ranking = []; }
+            }
+            updateLinkStatus();
+        }
+
+        function checkPass() {
+            if (document.getElementById('admin-pass').value === MASTER_PASS) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('admin-container').style.display = 'block';
+                bootAdmin().then(() => {
+                    renderLocations();
+                    renderRanking();
+                });
+            } else {
+                alert("Clave incorrecta");
+            }
+        }
+
+        function renderLocations() {
+            const tbody = document.querySelector('#table-locs tbody');
+            tbody.innerHTML = '';
+            document.getElementById('count-locs').innerText = locations.length;
+            locations.forEach((l, i) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML =
+                    '<td>' + l.name + '</td>' +
+                    '<td>' + l.cat + '</td>' +
+                    '<td>' + l.diff + '</td>' +
+                    '<td>' +
+                    '<button class="btn btn-small" onclick="editLocation(' + i + ')">✏️</button> ' +
+                    '<button class="btn btn-small btn-red" onclick="deleteLocation(' + i + ')">🗑️</button>' +
+                    '</td>';
+                tbody.appendChild(tr);
+            });
+        }
+
+        function diffBadge(diff) {
+            if (diff === 'Fácil') return '<span class="badge badge-easy">Fácil</span>';
+            if (diff === 'Medio') return '<span class="badge badge-med">Medio</span>';
+            if (diff === 'Difícil') return '<span class="badge badge-hard">Difícil</span>';
+            return diff || '-';
+        }
+
+        function renderRanking() {
+            const tbody = document.querySelector('#table-ranks tbody');
+            tbody.innerHTML = '';
+            const countEl = document.getElementById('rank-count');
+            countEl.innerText = ranking.length > 0 ? ranking.length + ' registro(s)' : '';
+            if (ranking.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="no-records">No hay registros guardados todavía.</td></tr>';
+                return;
+            }
+            ranking.forEach((r, i) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML =
+                    '<td>' + (i + 1) + '</td>' +
+                    '<td><strong>' + r.name + '</strong></td>' +
+                    '<td>' + (r.score != null ? r.score.toLocaleString() : '-') + '</td>' +
+                    '<td>' + (r.cat || '-') + '</td>' +
+                    '<td>' + diffBadge(r.diff) + '</td>' +
+                    '<td>' + (r.rounds ? r.rounds + ' rondas' : '-') + '</td>' +
+                    '<td>' + (r.date || '-') + '</td>' +
+                    '<td><button class="btn btn-small btn-red" onclick="deleteRank(' + i + ')">Eliminar</button></td>';
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function persistLocations() {
+            if (typeof FTLUtils !== 'undefined') {
+                await FTLUtils.saveDB(locations, { syncFile: false });
+            } else {
+                localStorage.setItem('ftl_locations', JSON.stringify(locations));
+            }
+        }
+
+        async function persistRanking(opts) {
+            opts = opts || { syncFile: true, downloadFallback: true };
+            if (typeof FTLUtils !== 'undefined') {
+                const result = await FTLUtils.saveRanking(ranking, opts);
+                ranking = FTLUtils.loadRanking();
+                return result;
+            }
+            localStorage.setItem('ftl_ranking', JSON.stringify(ranking));
+            return 'cached';
+        }
+
+        async function saveLocation() {
+            const name = document.getElementById('loc-name').value;
+            const lat = parseFloat(document.getElementById('loc-lat').value);
+            const lng = parseFloat(document.getElementById('loc-lng').value);
+            const cat = document.getElementById('loc-cat').value;
+            const diff = document.getElementById('loc-diff').value;
+            const index = parseInt(document.getElementById('edit-index').value);
+            if (!name || isNaN(lat) || isNaN(lng)) return alert("Completa todos los campos");
+            const newLoc = { name: name, lat: lat, lng: lng, cat: cat, diff: diff };
+            if (index === -1) locations.push(newLoc);
+            else locations[index] = newLoc;
+            await persistLocations();
+            resetForm();
+            renderLocations();
+            showToast("✅ Ubicación guardada (sincronizá al USB desde Backup)");
+        }
+
+        function editLocation(i) {
+            const l = locations[i];
+            document.getElementById('loc-name').value = l.name;
+            document.getElementById('loc-lat').value = l.lat;
+            document.getElementById('loc-lng').value = l.lng;
+            document.getElementById('loc-cat').value = l.cat;
+            document.getElementById('loc-diff').value = l.diff;
+            document.getElementById('edit-index').value = i;
+            document.getElementById('form-title').innerText = "Editando: " + l.name;
+        }
+
+        async function deleteLocation(i) {
+            if (confirm("¿Seguro que quieres borrar " + locations[i].name + "?")) {
+                locations.splice(i, 1);
+                await persistLocations();
+                renderLocations();
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('loc-name').value = '';
+            document.getElementById('loc-lat').value = '';
+            document.getElementById('loc-lng').value = '';
+            document.getElementById('edit-index').value = '-1';
+            document.getElementById('form-title').innerText = "Añadir Nueva";
+        }
+
+        function showTab(tab, el) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.getElementById('tab-' + tab).style.display = 'block';
+            document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+            if (el) el.classList.add('active');
+            if (tab === 'backup') updateLinkStatus();
+        }
+
+        async function deleteRank(i) {
+            if (!confirm("¿Eliminar este record?")) return;
+            ranking.splice(i, 1);
+            await persistRanking({ syncFile: true, downloadFallback: true });
+            renderRanking();
+            showToast("🗑️ Record eliminado");
+        }
+
+        async function clearRanking() {
+            if (confirm("¿Borrar TODO el ranking definitivamente? Esto no se puede deshacer.")) {
+                ranking = [];
+                await persistRanking({ syncFile: true, downloadFallback: true });
+                renderRanking();
+                showToast("🗑️ Ranking borrado");
+            }
+        }
+
+        async function resetToDefaults() {
+            if (confirm("Esto recarga las ubicaciones desde db.js del pendrive (cache local borrado). ¿Continuar?")) {
+                localStorage.removeItem('ftl_locations');
+                if (window.ftlDB && Array.isArray(window.ftlDB.locations)) {
+                    locations = JSON.parse(JSON.stringify(window.ftlDB.locations));
+                    await persistLocations();
+                    renderLocations();
+                    showToast("Ubicaciones recargadas desde db.js");
+                } else {
+                    alert("No hay db.js cargado. Verificá el archivo en la carpeta ftl/.");
+                }
+            }
+        }
+
+        async function saveRecordsToFile() {
+            if (ranking.length === 0) {
+                showToast("⚠️ No hay records para guardar", true);
+                return;
+            }
+            const result = await persistRanking({ syncFile: true, downloadFallback: true });
+            document.getElementById('save-instructions').style.display = 'block';
+            showToast(result === 'written' ? "💾 records.js guardado en el USB" : "💾 records.js descargado");
+        }
+
+        async function updateLinkStatus() {
+            const el = document.getElementById('ftl-link-status');
+            if (!el) return;
+            const linked = typeof isRootLinked === 'function' ? await isRootLinked() : false;
+            el.textContent = linked
+                ? 'Estado: carpeta vinculada — auto-guarda db.js y records.js'
+                : 'Estado: sin vincular — usá “Vincular carpeta” o sincronizá/descargá';
+            el.style.color = linked ? '#065f46' : '#64748b';
+        }
+
+        async function linkFolder() {
+            try {
+                await selectRootDirectory();
+                await updateLinkStatus();
+                showToast("Carpeta vinculada (la que contiene index.html, db.js, records.js)");
+            } catch (e) {
+                if (e.name !== 'AbortError') alert('No se pudo vincular: ' + e.message);
+            }
+        }
+
+        async function unlinkFolder() {
+            if (typeof removeRootDirectory === 'function') await removeRootDirectory();
+            await updateLinkStatus();
+            showToast("Carpeta desvinculada");
+        }
+
+        async function syncAllToUSB() {
+            let dbResult = 'cached';
+            let recResult = 'cached';
+            if (typeof FTLUtils !== 'undefined') {
+                dbResult = await FTLUtils.saveDB(locations, { syncFile: true, downloadFallback: true });
+                recResult = await persistRanking({ syncFile: true, downloadFallback: true });
+            }
+            await updateLinkStatus();
+            if (dbResult === 'written' || recResult === 'written') {
+                showToast("✅ db.js y records.js sincronizados al pendrive");
+            } else {
+                showToast(window.MOROGAMES_IS_WEB
+                    ? "Se descargaron db.js / records.js — subilos al servidor"
+                    : "Sin carpeta vinculada: se descargaron db.js / records.js", true);
+            }
+        }
+
+        async function reloadFromFiles() {
+            if (typeof FTLUtils !== 'undefined') {
+                if (window.ftlDB) {
+                    locations = JSON.parse(JSON.stringify(window.ftlDB.locations || []));
+                    await FTLUtils.saveDB(locations, { syncFile: false });
+                }
+                if (window.ftlRecords) {
+                    ranking = FTLUtils.mergeRankings(
+                        Array.isArray(window.ftlRecords) ? window.ftlRecords : (window.ftlRecords.records || []),
+                        []
+                    );
+                    await FTLUtils.saveRanking(ranking, { syncFile: false });
+                }
+                renderLocations();
+                renderRanking();
+                showToast("Datos recargados desde db.js / records.js");
+            }
+        }
+
+        function showToast(msg, isWarning) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.background = isWarning ? '#92400e' : '#1e293b';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+    </script>
+</body>
+</html>

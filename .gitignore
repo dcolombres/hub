@@ -1,0 +1,18 @@
+dist/
+.DS_Store
+**/.DS_Store
+
+# Dev dumps / backups (no runtime)
+**/fullDB.json
+**/*backup*.json
+**/records (1).json
+**/database2.json
+**/fulldatabase.json
+**/records2.json
+casi-casi/DDS_Digital_Vault.pptx
+casi-casi/exportpreguntas.csv
+casi-casi/preguntas.csv
+tq/populate_mass.js
+tq/generate_batch5.py
+tq/data/
+tq/db.json
