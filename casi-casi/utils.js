@@ -37,7 +37,6 @@ const CasiCasiUtils = {
         const fileN = fileDB.preguntas ? fileDB.preguntas.length : 0;
         const localN = localDB.preguntas ? localDB.preguntas.length : 0;
 
-        if (!localTs && localN > fileN) return localDB;
         if (fileTs && localTs) {
             if (fileTs > localTs) return fileDB;
             if (localTs > fileTs) return localDB;
@@ -46,6 +45,7 @@ const CasiCasiUtils = {
         } else if (localTs && !fileTs) {
             return localDB;
         }
+        if (!localTs && localN > fileN) return localDB;
         if (localN > fileN) return localDB;
         if (fileN > localN) return fileDB;
         return localDB;

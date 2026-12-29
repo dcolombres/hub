@@ -1,17 +1,5 @@
 {
-  "fixed-10": [
-    {
-      "name": "Diego",
-      "score": 303,
-      "date": "17/6/2026 03:33 p.m."
-    }
-  ],
-  "collector": [],
-  "plusminus": [
-    {
-      "name": "Diego",
-      "score": 59,
-      "date": "17/6/2026 03:30 p.m."
-    }
-  ]
+    "fixed-10": [],
+    "collector": [],
+    "plusminus": []
 }

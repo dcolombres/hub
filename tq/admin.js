@@ -233,11 +233,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             ranking.forEach((r, i) => {
                 const tr = document.createElement('tr');
+                const esc = (window.MoroGamesText && MoroGamesText.escapeHtml) ? MoroGamesText.escapeHtml : (v) => String(v ?? '');
                 tr.innerHTML = `
                     <td>${i + 1}</td>
-                    <td><strong>${r.name}</strong></td>
-                    <td style="color: var(--magenta); font-weight: bold;">${r.score}</td>
-                    <td><small>${r.date}</small></td>
+                    <td><strong>${esc(r.name)}</strong></td>
+                    <td style="color: var(--magenta); font-weight: bold;">${esc(r.score)}</td>
+                    <td><small>${esc(r.date)}</small></td>
                     <td>
                         <button class="btn-sm btn-magenta" onclick="window.deleteRankingEntry(${i})"><i class="fas fa-trash"></i></button>
                     </td>
@@ -818,7 +819,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         } else if (canvas && hist.length > 0 && typeof Chart === 'undefined') {
             canvas.replaceWith(Object.assign(document.createElement('p'), {
-                textContent: 'Gráfico no disponible offline (Chart.js). Las estadísticas numéricas sí están OK.',
+                textContent: 'Gráfico no disponible (Chart.js). Las estadísticas numéricas sí están OK.',
                 style: 'margin-top:20px;color:#666;'
             }));
         }
@@ -832,5 +833,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         setTimeout(() => ind.style.display = 'none', 2000);
     }
 
-    init();
+    if (window.MoroGamesAdmin) {
+        MoroGamesAdmin.bindGate({
+            loginId: 'login-screen',
+            panelId: 'admin-app',
+            inputId: 'admin-pass',
+            buttonId: 'login-btn',
+            errorId: 'admin-pass-error',
+            panelDisplay: 'block',
+            onUnlock: () => { init(); }
+        });
+    } else {
+        const panel = document.getElementById('admin-app');
+        if (panel) { panel.hidden = false; panel.style.display = 'block'; }
+        init();
+    }
 });

@@ -1,5 +1,5 @@
 const STORAGE_KEY = "casi_casi_db";
-const ADMIN_PASS = "admin";
+const ADMIN_PASS = (window.MoroGamesAdmin && window.MoroGamesAdmin.checkPass) ? null : "admin";
 
 let db = { preguntas: [] };
 
@@ -51,12 +51,20 @@ function setupHeaderActions() {
 const HIGHSCORES_KEY = "casi_casi_scores";
 let currentScoreMode = 'fixed-10';
 
+function unlockAdminPanel() {
+    loginSection.classList.add('hidden');
+    adminPanel.classList.remove('hidden');
+    renderQuestions();
+    showAdminScores('fixed-10');
+}
+
 loginBtn.onclick = () => {
-    if (adminPassInput.value.trim().toLowerCase() === ADMIN_PASS) {
-        loginSection.classList.add('hidden');
-        adminPanel.classList.remove('hidden');
-        renderQuestions();
-        showAdminScores('fixed-10');
+    const ok = window.MoroGamesAdmin
+        ? MoroGamesAdmin.checkPass(adminPassInput.value)
+        : adminPassInput.value.trim() === 'admin';
+    if (ok) {
+        if (window.MoroGamesAdmin) MoroGamesAdmin.unlock();
+        unlockAdminPanel();
     } else {
         alert("Contraseña incorrecta");
     }
@@ -65,6 +73,10 @@ loginBtn.onclick = () => {
 adminPassInput.onkeydown = (e) => {
     if (e.key === 'Enter') loginBtn.click();
 };
+
+if (window.MoroGamesAdmin && MoroGamesAdmin.isUnlocked()) {
+    window.addEventListener('load', unlockAdminPanel);
+}
 
 function getHighScores() {
     if (typeof CasiCasiUtils !== 'undefined') return CasiCasiUtils.loadScores();
@@ -101,9 +113,10 @@ window.showAdminScores = (mode) => {
         item.style.cssText = "display: flex; justify-content: space-between; font-size: 0.8rem; padding: 0.5rem; border-bottom: 1px solid var(--outline-variant); align-items: center;";
         
         let val = mode === 'collector' ? `${s.questions}p / ${s.time}s` : `${s.score} pts`;
+        const esc = (window.MoroGamesText && MoroGamesText.escapeHtml) ? MoroGamesText.escapeHtml : (v) => String(v ?? '');
         item.innerHTML = `
-            <span><strong>#${i+1}</strong> ${s.name}</span>
-            <span>${val} <small style="opacity:0.6; margin-left: 5px;">${s.date ? s.date.split(' ')[0] : ''}</small></span>
+            <span><strong>#${i+1}</strong> ${esc(s.name)}</span>
+            <span>${esc(val)} <small style="opacity:0.6; margin-left: 5px;">${esc(s.date ? s.date.split(' ')[0] : '')}</small></span>
         `;
         list.appendChild(item);
     });

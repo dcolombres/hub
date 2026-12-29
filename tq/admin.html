@@ -8,13 +8,23 @@
     <link rel="stylesheet" href="../shared/icons.css">
     <link rel="stylesheet" href="../shared/shell.css">
     <link rel="stylesheet" href="assets/icons-offline.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/fonts.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="admin.css">
     <script src="../shared/mode.js"></script>
+    <script src="../shared/text.js"></script>
+    <script src="../shared/admin.js"></script>
 </head>
 <body>
-    <div id="admin-app" class="container">
+    <div id="login-screen" class="container" style="max-width:420px; margin:80px auto; text-align:center;">
+        <h1>Administración</h1>
+        <p>Ingresá la clave para editar Tutti Quanti.</p>
+        <input type="password" id="admin-pass" placeholder="Clave" style="width:100%; padding:12px; margin:16px 0;">
+        <p id="admin-pass-error" hidden style="color:#b42318; margin-bottom:12px;">Clave incorrecta</p>
+        <button type="button" id="login-btn" class="btn-magenta" style="width:100%;">Entrar</button>
+        <p style="margin-top:16px;"><a href="index.html">Volver al juego</a></p>
+    </div>
+    <div id="admin-app" class="container" hidden style="display:none;">
         <header>
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
@@ -257,7 +267,7 @@
         <section id="tab-backup" class="tab-content">
             <h2>Backup / Exportar</h2>
             <p class="web-only" style="color:#666; margin-bottom: 20px;">
-                En la web, descargá <code>db.js</code> y <code>records.js</code> y reemplazalos en el servidor (cPanel).
+                En la web, descargá <code>db.js</code> y <code>records.js</code> y publicalos en el repo.
                 El ranking de jugadores vive en cada navegador hasta que re-subas <code>records.js</code>.
             </p>
             <p class="portable-only" style="color:#666; margin-bottom: 20px;">
@@ -307,7 +317,7 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/chart.js"></script>
     <script src="db.js"></script>
     <script src="records.js"></script>
     <script src="utils.js"></script>

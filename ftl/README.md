@@ -12,7 +12,7 @@ Las ubicaciones (`db.js`) y el ranking (`records.js`) viajan **con la carpeta**.
 Cada modalidad (Capitales, Monumentos, Maravillas, Históricos, Ciudades) tiene **≥100 lugares**.
 En una partida no se repiten lugares; si se agota la dificultad, sigue en la misma categoría.
 
-Los tiles del mapa (Leaflet/Carto) necesitan internet; el resto funciona offline.
+Los tiles del mapa necesitan internet: OpenStreetMap en Fácil, Esri World Physical en Medio y Esri World Imagery en Difícil. Leaflet va en local. El resto funciona offline.
 Desde el hub: tarjeta FTL, o **Volver al Hub** / Admin ⚙️.
 
 ## Datos entre PCs
@@ -20,7 +20,7 @@ Desde el hub: tarjeta FTL, o **Volver al Hub** / Admin ⚙️.
 1. **`db.js` + `records.js` en el USB** → viajan de máquina en máquina  
 2. **`localStorage`** → solo en esa PC
 
-Antes de desenchufar: Admin (clave `admin`) → **Backup** → Vincular carpeta → **Sincronizar todo al USB**.
+Antes de desenchufar: Admin (enlace discreto en el inicio, luego clave) → **Backup** → Vincular carpeta → **Sincronizar todo al USB**.
 
 Ubicaciones viejas en una PC: Admin → Restablecer desde `db.js`.
 
@@ -47,6 +47,7 @@ Ubicaciones viejas en una PC: Admin → Restablecer desde `db.js`.
 | Ranking vacío en otra PC | Sincronizar / copiar `records.js` |
 | Ubicaciones viejas | Restablecer desde `db.js` o Sync |
 | Mapa en blanco | Hace falta internet para los tiles |
+| El mismo lugar en dos categorías | Tokio y otras capitales grandes están a propósito en Capitales y en Ciudades; Stonehenge, Alhambra y Tulum están en Monumentos y en Históricos |
 | No escribe al USB | Chrome/Edge + Vincular carpeta |
 
 ---

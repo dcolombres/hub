@@ -13,9 +13,12 @@ mkdir -p "$STAGING"
 # Patrones sin '/' matchean el basename en cualquier carpeta — ser específicos.
 rsync -a \
   --exclude '.git/' \
+  --exclude '.github/' \
   --exclude '.DS_Store' \
   --exclude 'dist/' \
   --exclude 'scripts/' \
+  --exclude 'docs/' \
+  --exclude '.nojekyll' \
   --exclude '*backup*.json' \
   --exclude 'fullDB.json' \
   --exclude 'db.json' \
@@ -49,4 +52,5 @@ test -f "$STAGING/ftl/fs-helper.js"
 test -f "$STAGING/tq/fs-helper.js"
 test -f "$STAGING/shared/mode.js"
 test ! -f "$STAGING/tq/fullDB.json"
+test ! -d "$STAGING/docs"
 echo "package checks passed"

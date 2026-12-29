@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Find The Location</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="../shared/fonts.css"/>
     <link rel="stylesheet" href="../shared/tokens.css"/>
     <link rel="stylesheet" href="../shared/icons.css"/>
     <link rel="stylesheet" href="../shared/shell.css"/>
     <script src="../shared/mode.js"></script>
+    <script src="../shared/text.js"></script>
+    <script src="../shared/admin.js"></script>
     <style>
         :root {
             --bg: #f1f5f9;
@@ -165,7 +167,7 @@
             <div class="card mg-backup-panel">
                 <h2>Backup / Exportar</h2>
                 <p class="web-only" style="color:#64748b; margin-bottom:1rem; font-size:0.95rem;">
-                    Descargá <code>db.js</code> (ubicaciones) y <code>records.js</code> (ranking) y reemplazalos en el servidor vía cPanel.
+                    Descargá <code>db.js</code> (ubicaciones) y <code>records.js</code> (ranking) y publicalos en el repo para actualizar el sitio.
                 </p>
                 <p class="portable-only" style="color:#64748b; margin-bottom:1rem; font-size:0.95rem;">
                     Los datos viajan en <code>db.js</code> (ubicaciones) y <code>records.js</code> (ranking).
@@ -189,7 +191,7 @@
 <script src="fs-helper.js"></script>
 <script>
 
-        const MASTER_PASS = "admin";
+        const MASTER_PASS = null;
         let locations = [];
         let ranking = [];
 
@@ -214,17 +216,28 @@
             updateLinkStatus();
         }
 
+        function unlockAdmin() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('admin-container').style.display = 'block';
+            bootAdmin().then(() => {
+                renderLocations();
+                renderRanking();
+            });
+        }
+
         function checkPass() {
-            if (document.getElementById('admin-pass').value === MASTER_PASS) {
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('admin-container').style.display = 'block';
-                bootAdmin().then(() => {
-                    renderLocations();
-                    renderRanking();
-                });
+            const value = document.getElementById('admin-pass').value;
+            const ok = window.MoroGamesAdmin ? MoroGamesAdmin.checkPass(value) : value === 'admin';
+            if (ok) {
+                if (window.MoroGamesAdmin) MoroGamesAdmin.unlock();
+                unlockAdmin();
             } else {
                 alert("Clave incorrecta");
             }
+        }
+
+        if (window.MoroGamesAdmin && MoroGamesAdmin.isUnlocked()) {
+            unlockAdmin();
         }
 
         function renderLocations() {
@@ -263,14 +276,15 @@
             }
             ranking.forEach((r, i) => {
                 const tr = document.createElement('tr');
+                const esc = (window.MoroGamesText && MoroGamesText.escapeHtml) ? MoroGamesText.escapeHtml : (v) => String(v ?? '');
                 tr.innerHTML =
                     '<td>' + (i + 1) + '</td>' +
-                    '<td><strong>' + r.name + '</strong></td>' +
+                    '<td><strong>' + esc(r.name) + '</strong></td>' +
                     '<td>' + (r.score != null ? r.score.toLocaleString() : '-') + '</td>' +
-                    '<td>' + (r.cat || '-') + '</td>' +
+                    '<td>' + esc(r.cat || '-') + '</td>' +
                     '<td>' + diffBadge(r.diff) + '</td>' +
                     '<td>' + (r.rounds ? r.rounds + ' rondas' : '-') + '</td>' +
-                    '<td>' + (r.date || '-') + '</td>' +
+                    '<td>' + esc(r.date || '-') + '</td>' +
                     '<td><button class="btn btn-small btn-red" onclick="deleteRank(' + i + ')">Eliminar</button></td>';
                 tbody.appendChild(tr);
             });

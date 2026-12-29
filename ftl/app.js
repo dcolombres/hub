@@ -71,30 +71,33 @@
     function updateMapTiles() {
         if (!state.map) return;
         if (state.mapTileLayer) state.map.removeLayer(state.mapTileLayer);
-        
-        const theme = document.body.getAttribute('data-theme');
+
         const diff = state.difficulty;
         let url = '';
-        let attribution = '© CARTO';
+        let attribution = '';
+        let options = {};
 
         if (diff === "Fácil") {
-            // Con referencias (Nombres de ciudades/países)
-            url = theme === 'dark' 
-                ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-                : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+            // Con referencias (nombres de ciudades/países). OSM no pide API key.
+            url = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+            attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+            options = { maxZoom: 19 };
+            document.body.setAttribute('data-map-style', 'osm');
         } else if (diff === "Medio") {
-            // Relieve / Físico sin referencias
-            url = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png';
+            // Relieve físico sin etiquetas. Esri corta el detalle nativo en zoom 8.
+            url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}';
+            attribution = 'Tiles &copy; Esri &mdash; Source: US National Park Service';
+            options = { maxNativeZoom: 8, maxZoom: 12 };
+            document.body.setAttribute('data-map-style', 'physical');
         } else {
-            // Difícil: Aseptic (Minimalista, sin referencias)
-            url = theme === 'dark' 
-                ? 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png'
-                : 'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png';
+            // Difícil: satélite sin etiquetas, usable a zoom alto.
+            url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+            attribution = 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community';
+            options = { maxZoom: 18 };
+            document.body.setAttribute('data-map-style', 'imagery');
         }
-            
-        state.mapTileLayer = L.tileLayer(url, {
-            attribution: attribution
-        }).addTo(state.map);
+
+        state.mapTileLayer = L.tileLayer(url, Object.assign({ attribution: attribution }, options)).addTo(state.map);
     }
 
     /**
@@ -331,14 +334,15 @@
             ? FTLUtils.loadRanking()
             : JSON.parse(localStorage.getItem('ftl_ranking') || '[]');
         const tbody = document.getElementById('ranking-body');
+        const esc = (window.MoroGamesText && MoroGamesText.escapeHtml) ? MoroGamesText.escapeHtml : (v) => String(v ?? '');
         tbody.innerHTML = ranking.map((r, i) => `
             <tr>
                 <td>${i+1}</td>
-                <td>${r.name}</td>
-                <td>${r.score}</td>
-                <td>${r.diff}</td>
-                <td>${r.cat || '-'}</td>
-                <td>${r.rounds || '-'}</td>
+                <td>${esc(r.name)}</td>
+                <td>${esc(r.score)}</td>
+                <td>${esc(r.diff)}</td>
+                <td>${esc(r.cat || '-')}</td>
+                <td>${esc(r.rounds || '-')}</td>
             </tr>
         `).join('');
         document.getElementById('ranking-modal').classList.add('active');

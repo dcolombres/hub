@@ -39,7 +39,7 @@ Cada respuesta es **una sola palabra**: sin espacios, sin guiones, sin barras.
 | Cualquier otro | Jugador (sin edición) |
 | `admin`, `clarigp`, `clari`, `diego`, `moro` | **Admin:** botón Administración + **+ Validar** en resultados |
 
-Solo esos perfiles pueden agregar/corregir palabras mientras se juega o desde `admin.html`.
+Solo esos perfiles ven el botón Administración. `admin.html` pide clave siempre, también en web. Un nombre común no entra al panel.
 
 ---
 

@@ -1,0 +1,69 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Armar sitio limpio
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '.DS_Store' \
+            --exclude 'dist/' \
+            --exclude 'docs/' \
+            --exclude 'scripts/' \
+            --exclude '.htaccess' \
+            --exclude '*backup*.json' \
+            --exclude 'fullDB.json' \
+            --exclude 'db.json' \
+            --exclude 'records (1).json' \
+            --exclude 'populate_mass.js' \
+            --exclude 'generate_batch5.py' \
+            --exclude 'data/' \
+            --exclude 'DDS_Digital_Vault.pptx' \
+            --exclude 'exportpreguntas.csv' \
+            --exclude 'preguntas.csv' \
+            --exclude 'database2.json' \
+            --exclude 'fulldatabase.json' \
+            --exclude 'records2.json' \
+            ./ _site/
+          rm -f _site/fs-helper.js
+          test -f _site/index.html
+          test -f _site/shared/admin.js
+          test -f _site/shared/fonts.css
+          test -f _site/ftllogo.svg
+          test ! -d _site/docs
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casi-Casi | Administración</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/fonts.css">
     <link rel="stylesheet" href="../shared/tokens.css">
     <link rel="stylesheet" href="../shared/icons.css">
     <link rel="stylesheet" href="../shared/shell.css">
     <link rel="stylesheet" href="style.css">
     <script src="../shared/mode.js"></script>
+    <script src="../shared/text.js"></script>
+    <script src="../shared/admin.js"></script>
 </head>
 <body>
     <header>
@@ -19,7 +21,7 @@
             <button id="toggle-fullscreen" class="mg-icon-btn" title="Pantalla Completa" aria-label="Pantalla completa"><span class="mg-ico mg-ico-fullscreen"></span></button>
             <a href="../index.html" class="mg-icon-btn" title="Volver al Hub" aria-label="Volver al Hub"><span class="mg-ico mg-ico-home"></span></a>
             <a href="index.html">Juego</a>
-            <a href="admin.html" class="active">Administración</a>
+            <a href="admin.html" class="active">Admin</a>
         </nav>
     </header>
 
@@ -74,7 +76,7 @@
                 <h2 style="margin-bottom: 0.75rem;">Backup / Exportar</h2>
                 <p class="web-only" style="color: var(--on-surface-variant); font-size: 0.9rem; margin-bottom: 1rem;">
                     En la web, los cambios viven en este navegador hasta que exportés.
-                    Descargá <code>db.js</code> y <code>records.js</code> y reemplazalos en el servidor (cPanel File Manager).
+                    Descargá <code>db.js</code> y <code>records.js</code> y publicalos en el repo.
                 </p>
                 <p class="portable-only" style="color: var(--on-surface-variant); font-size: 0.9rem; margin-bottom: 1rem;">
                     Los datos viajan en <code>db.js</code> y <code>records.js</code>. El cache del navegador se fusiona al abrir.
@@ -179,7 +181,7 @@
                 <div class="card web-only" style="margin: 0; padding: 1.25rem; border-color: var(--ink);">
                     <h4 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 0.5rem;">Backup web</h4>
                     <p style="font-size: 0.85rem; line-height: 1.45; color: var(--on-surface-variant); margin-bottom: 0.5rem;">
-                        Descargá <code>db.js</code> y <code>records.js</code> y reemplazalos en el hosting (cPanel). Los scores de jugadores quedan en cada navegador.
+                        Descargá <code>db.js</code> y <code>records.js</code> y publicalos en el repo. Los scores de jugadores quedan en cada navegador.
                     </p>
                 </div>
 

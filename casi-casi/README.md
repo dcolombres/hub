@@ -9,7 +9,7 @@ La base de preguntas (`db.js`) y el ranking (`records.js`) viajan **con la carpe
 2. Abrí `index.html` (Chrome / Edge).
 3. Configurá jugadores / modalidad y jugá.
 
-Sin internet pueden faltar tipografías de CDN; el juego sigue.
+Las tipografías van en `../shared/fonts/`. El enlace Admin queda discreto en la pantalla de inicio; `admin.html` pide clave.
 Desde el hub: tarjeta Casi Casi, o link **Hub** en el header del juego.
 
 ## Modalidades
@@ -25,7 +25,7 @@ Desde el hub: tarjeta Casi Casi, o link **Hub** en el header del juego.
 1. **`db.js` + `records.js` en el USB** → viajan de máquina en máquina  
 2. **`localStorage`** → solo en esa PC
 
-Al terminar (admin, clave `admin`):
+Al terminar (Admin → clave):
 
 1. **Vincular carpeta** (la que tiene `index.html`)
 2. **Sincronizar todo al USB**

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Plan de trabajo — MoroGames Hub — 28 dic 2026</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm 20mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "PT Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: #1a2332;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+    h1 { font-size: 20pt; margin: 0 0 4px; letter-spacing: -0.02em; }
+    h2 {
+      font-size: 13pt;
+      margin: 22px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #1a2332;
+    }
+    h3 { font-size: 11pt; margin: 14px 0 6px; }
+    p { margin: 0 0 8px; }
+    .kicker {
+      font-size: 9pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4b5870;
+      margin-bottom: 6px;
+    }
+    .meta { color: #4b5870; font-size: 9.5pt; margin-bottom: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 9.4pt;
+    }
+    th, td {
+      border: 1px solid #d0d7e2;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef2f7; font-weight: 700; }
+    ul, ol { margin: 4px 0 10px 18px; padding: 0; }
+    li { margin: 0 0 4px; }
+    .small { font-size: 9pt; color: #4b5870; }
+    .footer {
+      margin-top: 22px;
+      padding-top: 8px;
+      border-top: 1px solid #d0d7e2;
+      font-size: 8.5pt;
+      color: #4b5870;
+    }
+    .fase {
+      border: 1px solid #d0d7e2;
+      padding: 10px 12px;
+      margin: 0 0 12px;
+      break-inside: avoid;
+    }
+    .fase h3 { margin-top: 0; }
+    .label { font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #4b5870; }
+  </style>
+</head>
+<body>
+  <div class="kicker">MoroGames · Documento interno</div>
+  <h1>Plan de trabajo del Hub</h1>
+  <p class="meta">
+    Fecha: 28 de diciembre de 2026<br/>
+    Origen: informe de revisión del mismo día (<code>docs/informe-revision-hub-2026-12-28.pdf</code>)<br/>
+    Objetivo: dejar el hub jugable, con administración coherente y datos limpios, en el orden de impacto
+  </p>
+
+  <h2>1. Criterio de orden</h2>
+  <ol>
+    <li>Primero lo que impide jugar (mapa FTL).</li>
+    <li>Después lo que abre el contenido a cualquiera (admin TQ y roles).</li>
+    <li>Después lo que puede ejecutar HTML en el ranking.</li>
+    <li>Después calidad de datos y lectura de récords.</li>
+    <li>Al final, pulido visual, récords oficiales y dependencias de CDN.</li>
+  </ol>
+  <p>
+    Cada fase se cierra con un criterio de hecho. No se pasa a la siguiente de prioridad alta
+    hasta verificar la anterior en Chrome, en local HTTP. El modo USB se re-prueba al cerrar
+    las fases 1 y 2.
+  </p>
+
+  <h2>2. Fases</h2>
+
+  <div class="fase">
+    <div class="label">Fase 1 · Prioridad alta · Hallazgo H1</div>
+    <h3>Devolver un mapa usable a Find the Location</h3>
+    <p><strong>Qué hacer.</strong> Reemplazar las URLs de teselas CARTO en <code>ftl/app.js</code> por un proveedor que sirva el mapa sin marca de agua, o configurar una API key válida si se decide seguir con CARTO. Mantener las variantes por dificultad: con etiquetas en Fácil, sin etiquetas en Medio y Difícil, y tema claro/oscuro.</p>
+    <p><strong>Por qué primero.</strong> Hoy el juego abre y no se puede usar.</p>
+    <p><strong>Hecho cuando.</strong> En dificultad Medio se lee el mapa, se puede marcar un punto y no aparece “API KEY REQUIRED”. El README de FTL nombra el proveedor vigente y si hace falta red.</p>
+  </div>
+
+  <div class="fase">
+    <div class="label">Fase 2 · Prioridad alta · Hallazgos H2 y H3</div>
+    <h3>Cerrar la administración de Tutti Quanti</h3>
+    <p><strong>Qué hacer.</strong> Poner en <code>tq/admin.html</code> la misma puerta de clave que ya tienen Casi Casi y FTL. Quitar la regla de <code>tq/app.js</code> que convierte en admin a cualquier jugador en modo web. El botón Administración solo aparece para perfiles admin, igual que en portable. Actualizar el README de TQ, que hoy describe esa lista de perfiles.</p>
+    <p><strong>Por qué.</strong> El panel edita 21.716 palabras, la configuración y el ranking sin pedir nada.</p>
+    <p><strong>Hecho cuando.</strong> Abrir <code>tq/admin.html</code> pide clave. Entrar al juego como “Revision” no muestra Administración. Un perfil admin sí lo muestra. El export de <code>db.js</code> / <code>records.js</code> sigue funcionando.</p>
+  </div>
+
+  <div class="fase">
+    <div class="label">Fase 3 · Prioridad media · Hallazgo H4</div>
+    <h3>Alinear el acceso admin de los tres juegos</h3>
+    <p><strong>Qué hacer.</strong> Unificar el flujo: enlace discreto, pantalla de clave, misma política en web y USB. Decidir si la clave familiar sigue siendo aceptable detrás de HTTP Auth, o si se cambia. Ocultar o suavizar el enlace Administración en el header de juego para quien no es admin. Documentar en <code>DEPLOY.md</code> que HTTP Auth sigue siendo la llave del sitio publicado.</p>
+    <p><strong>Hecho cuando.</strong> Los tres admins piden clave. Un jugador casual no llega al panel por un clic accidental. El README del hub describe el acceso real.</p>
+  </div>
+
+  <div class="fase">
+    <div class="label">Fase 4 · Prioridad media · Hallazgo H5</div>
+    <h3>Pintar nombres de ranking como texto</h3>
+    <p><strong>Qué hacer.</strong> En el hub y en los rankings de Casi Casi, FTL y TQ, dejar de interpolar el nombre del jugador dentro de HTML. Usar nodos de texto o escape. Revisar también fechas, categorías y dificultad si vienen de datos editables.</p>
+    <p><strong>Hecho cuando.</strong> Un nombre de prueba con caracteres <code>&lt;</code> y <code>&gt;</code> se ve literal en el hub y en cada salón de la fama, sin alterar la página.</p>
+  </div>
+
+  <div class="fase">
+    <div class="label">Fase 5 · Prioridad media · Hallazgo H6</div>
+    <h3>Limpiar el banco de Casi Casi</h3>
+    <p><strong>Qué hacer.</strong> Resolver los tres conflictos de respuesta (Guerra Fría, árbol más antiguo, secuoya). Eliminar textos duplicados y dejar una sola ficha por pregunta. Reexportar <code>casi-casi/db.js</code>. Confirmar que Coleccionista sigue teniendo preguntas en las 6 categorías.</p>
+    <p><strong>Hecho cuando.</strong> 948 deja de ser el conteo si se borran copias; el nuevo total coincide con textos únicos. Cero conflictos de respuesta. Una partida de Carrera no repite el mismo enunciado.</p>
+  </div>
+
+  <div class="fase">
+    <div class="label">Fase 6 · Prioridad media · Hallazgo H7</div>
+    <h3>Separar récords de Casi Casi por modalidad en el hub</h3>
+    <p><strong>Qué hacer.</strong> En <code>index.html</code>, mostrar Carrera, Colección y Plus-Minus en listas propias, con el criterio de cada una (puntos; menos preguntas y tiempo; puntos). Dejar de aplanar las tres en un solo ranking.</p>
+    <p><strong>Hecho cuando.</strong> Con datos de prueba en las tres modalidades, cada lista se ordena con su regla y Colección no compite contra puntajes de Carrera.</p>
+  </div>
+
+  <div class="fase">
+    <div class="label">Fase 7 · Prioridad baja · Hallazgos H8, H9, H10</div>
+    <h3>Pulido del hub y operación</h3>
+    <p><strong>Qué hacer, en este orden interno:</strong></p>
+    <ol>
+      <li>Dar a FTL un logo o marca al nivel de Casi Casi y Tutti Quanti.</li>
+      <li>Actualizar <code>records.js</code> oficiales o vaciar récords de prueba (incluido el −93 de TQ).</li>
+      <li>Decidir si las fuentes Outfit/Syne y Chart.js se empaquetan en local para USB sin red.</li>
+      <li>Revisar nombres repetidos de FTL entre categorías (Tokio, Stonehenge, etc.) y dejarlos o unificarlos a propósito.</li>
+      <li>Alinear el CSS del hub con <code>shared/tokens.css</code> para no duplicar colores.</li>
+    </ol>
+    <p><strong>Hecho cuando.</strong> El hub se ve parejo en las tres tarjetas, los récords publicados son los que se quieren mostrar, y el README refleja fuentes/CDN.</p>
+  </div>
+
+  <h2>3. Orden resumido</h2>
+  <table>
+    <thead>
+      <tr><th>Orden</th><th>Fase</th><th>Hallazgo</th><th>Dependencia</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Mapa FTL usable</td><td>H1</td><td>Ninguna</td></tr>
+      <tr><td>2</td><td>Admin TQ con clave y rol</td><td>H2, H3</td><td>Ninguna; puede ir en paralelo con la 1</td></tr>
+      <tr><td>3</td><td>Política admin de los tres juegos</td><td>H4</td><td>Después de la fase 2</td></tr>
+      <tr><td>4</td><td>Escape de nombres en rankings</td><td>H5</td><td>Ninguna</td></tr>
+      <tr><td>5</td><td>Limpieza banco Casi Casi</td><td>H6</td><td>Ninguna</td></tr>
+      <tr><td>6</td><td>Récords Casi Casi por modalidad</td><td>H7</td><td>Mejor después de la fase 5</td></tr>
+      <tr><td>7</td><td>Pulido hub, récords, CDN</td><td>H8–H10</td><td>Después de las fases 1 a 6</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Las fases 1 y 2 pueden avanzar en paralelo. La 3 espera a que TQ tenga puerta. La 6 se lee mejor cuando el banco ya no duplica preguntas.</p>
+
+  <h2>4. Fuera de este plan</h2>
+  <ul>
+    <li>Ranking global entre dispositivos. Hoy cada navegador guarda lo suyo; el diseño actual lo asume.</li>
+    <li>Reescritura a un framework o a un build. El sitio estático es parte del modo USB.</li>
+    <li>Publicar el sitio. El despliegue sigue <code>DEPLOY.md</code> cuando las fases 1 y 2 estén hechas.</li>
+    <li>Nuevos juegos o modalidades.</li>
+  </ul>
+
+  <h2>5. Verificación al cerrar cada fase</h2>
+  <ul>
+    <li>Chrome local por HTTP: hub → juego → volver; récords visibles.</li>
+    <li>Admin del juego tocado: entrar, exportar, recargar.</li>
+    <li>Si la fase toca FTL: una ronda completa con mapa legible.</li>
+    <li>Si la fase toca TQ: carga del diccionario y, en fase 2, ausencia del botón admin para un nombre común.</li>
+    <li>Al terminar las fases 1 y 2: regenerar el zip con <code>scripts/package-web.sh</code> y repetir el smoke test de <code>DEPLOY.md</code>.</li>
+  </ul>
+
+  <h2>6. Entregable de cada fase</h2>
+  <p>
+    Cambio en el repo, criterio de hecho cumplido, y una nota corta de qué se verificó.
+    Este plan se actualiza si aparece un hallazgo nuevo o si se cambia el orden por una decisión de producto
+    (por ejemplo, dejar FTL fuera del hub hasta tener teselas).
+  </p>
+
+  <div class="footer">
+    MoroGames · Plan de trabajo del Hub · 28 dic 2026 · Documento interno, no forma parte del zip de publicación.<br/>
+    Informe asociado: <code>docs/informe-revision-hub-2026-12-28.pdf</code>
+  </div>
+</body>
+</html>

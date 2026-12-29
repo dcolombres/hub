@@ -1792,15 +1792,6 @@
       "informacion": "El Boom Latinoamericano se desarrolló entre 1960 y 1980, durando aproximadamente 20 años."
     },
     {
-      "id": 200,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos premios Nobel de Literatura ha ganado América Latina?",
-      "respuesta": 6,
-      "tolerancia": 1,
-      "informacion": "América Latina ha ganado 6 premios Nobel de Literatura, incluyendo a Gabriela Mistral y Pablo Neruda."
-    },
-    {
       "id": 201,
       "categoria": "Historia",
       "tipo": "Aproximacion",
@@ -2062,15 +2053,6 @@
       "informacion": "Los gorilas viven entre 30 y 35 años en estado salvaje."
     },
     {
-      "id": 230,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos litros de agua puede beber un camello en 10 minutos?",
-      "respuesta": 100,
-      "tolerancia": 10,
-      "informacion": "Un camello puede beber hasta 100 litros de agua en 10 minutos."
-    },
-    {
       "id": 231,
       "categoria": "Naturaleza",
       "tipo": "Aproximacion",
@@ -2078,15 +2060,6 @@
       "respuesta": 20,
       "tolerancia": 5,
       "informacion": "Los pingüinos emperadores viven entre 15 y 20 años en estado salvaje."
-    },
-    {
-      "id": 232,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos corazones tiene un pulpo?",
-      "respuesta": 3,
-      "tolerancia": 0,
-      "informacion": "Los pulpos tienen 3 corazones: dos bombean sangre a las branquias y uno al cuerpo."
     },
     {
       "id": 233,
@@ -2503,15 +2476,6 @@
       "informacion": "El VFX1, el primer sistema de realidad virtual comercial, fue lanzado en 1995."
     },
     {
-      "id": 279,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años vive en promedio una ballena azul?",
-      "respuesta": 90,
-      "tolerancia": 10,
-      "informacion": "Las ballenas azules pueden vivir entre 80 y 90 años en estado salvaje."
-    },
-    {
       "id": 280,
       "categoria": "Cultura Pop",
       "tipo": "Aproximacion",
@@ -2519,60 +2483,6 @@
       "respuesta": 116,
       "tolerancia": 4,
       "informacion": "El árbol más alto del mundo es una secuoya roja llamada Hyperion, que mide 115.7 metros."
-    },
-    {
-      "id": 281,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años vive en promedio un elefante africano?",
-      "respuesta": 70,
-      "tolerancia": 10,
-      "informacion": "Los elefantes africanos pueden vivir entre 60 y 70 años en estado salvaje."
-    },
-    {
-      "id": 282,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos litros de agua puede beber un camello en 10 minutos?",
-      "respuesta": 100,
-      "tolerancia": 10,
-      "informacion": "Un camello puede beber hasta 100 litros de agua en 10 minutos."
-    },
-    {
-      "id": 283,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años vive en promedio un pingüino emperador?",
-      "respuesta": 20,
-      "tolerancia": 5,
-      "informacion": "Los pingüinos emperadores viven entre 15 y 20 años en estado salvaje."
-    },
-    {
-      "id": 284,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos corazones tiene un pulpo?",
-      "respuesta": 3,
-      "tolerancia": 0,
-      "informacion": "Los pulpos tienen 3 corazones: dos bombean sangre a las branquias y uno al cuerpo."
-    },
-    {
-      "id": 285,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años vive en promedio un lobo gris?",
-      "respuesta": 8,
-      "tolerancia": 2,
-      "informacion": "Los lobos grises viven entre 6 y 8 años en estado salvaje."
-    },
-    {
-      "id": 286,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años vive en promedio un colibrí?",
-      "respuesta": 5,
-      "tolerancia": 1,
-      "informacion": "Los colibríes viven entre 3 y 5 años en estado salvaje."
     },
     {
       "id": 287,
@@ -2591,24 +2501,6 @@
       "respuesta": 11034,
       "tolerancia": 966,
       "informacion": "La Fosa de las Marianas es el punto más profundo del océano, con 11,034 metros."
-    },
-    {
-      "id": 289,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años vive en promedio un gorila?",
-      "respuesta": 35,
-      "tolerancia": 5,
-      "informacion": "Los gorilas viven entre 30 y 35 años en estado salvaje."
-    },
-    {
-      "id": 290,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años vive en promedio un tiburón blanco?",
-      "respuesta": 70,
-      "tolerancia": 10,
-      "informacion": "El tiburón blanco puede vivir hasta 70 años en estado salvaje."
     },
     {
       "id": 291,
@@ -2854,33 +2746,6 @@
       "informacion": "El cuerpo humano adulto tiene 206 huesos."
     },
     {
-      "id": 318,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos litros de sangre tiene un humano adulto?",
-      "respuesta": 5,
-      "tolerancia": 1,
-      "informacion": "Un humano adulto tiene aproximadamente 5 litros de sangre."
-    },
-    {
-      "id": 319,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos músculos tiene el cuerpo humano?",
-      "respuesta": 600,
-      "tolerancia": 100,
-      "informacion": "El cuerpo humano tiene alrededor de 600 músculos."
-    },
-    {
-      "id": 320,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos dientes tiene un humano adulto?",
-      "respuesta": 32,
-      "tolerancia": 3,
-      "informacion": "Un humano adulto tiene 32 dientes, incluyendo las muelas del juicio."
-    },
-    {
       "id": 321,
       "categoria": "Cultura Pop",
       "tipo": "Aproximacion",
@@ -2888,33 +2753,6 @@
       "respuesta": 7,
       "tolerancia": 1,
       "informacion": "El intestino delgado mide entre 6 y 7 metros de longitud en un adulto."
-    },
-    {
-      "id": 322,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos huesos tiene un recién nacido?",
-      "respuesta": 270,
-      "tolerancia": 10,
-      "informacion": "Un recién nacido tiene alrededor de 270 huesos, que se fusionan para formar los 206 del adulto."
-    },
-    {
-      "id": 323,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos litros de aire puede contener un pulmón humano adulto?",
-      "respuesta": 6,
-      "tolerancia": 1,
-      "informacion": "Un pulmón humano adulto puede contener hasta 6 litros de aire."
-    },
-    {
-      "id": 324,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos cromosomas tiene un ser humano?",
-      "respuesta": 46,
-      "tolerancia": 4,
-      "informacion": "Los seres humanos tienen 46 cromosomas (23 pares)."
     },
     {
       "id": 325,
@@ -2987,15 +2825,6 @@
       "respuesta": 1642,
       "tolerancia": 58,
       "informacion": "El lago Baikal en Rusia tiene una profundidad de 1,642 metros."
-    },
-    {
-      "id": 333,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años tiene el árbol más antiguo del mundo?",
-      "respuesta": 5000,
-      "tolerancia": 200,
-      "informacion": "El pino bristlecone llamado Matusalén tiene aproximadamente 5,000 años."
     },
     {
       "id": 334,
@@ -3077,33 +2906,6 @@
       "respuesta": 9,
       "tolerancia": 1,
       "informacion": "Un canguro puede saltar hasta 9 metros de distancia en un solo salto."
-    },
-    {
-      "id": 343,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años puede vivir un molusco de la especie Arctica islandica?",
-      "respuesta": 500,
-      "tolerancia": 100,
-      "informacion": "El molusco Arctica islandica puede vivir más de 500 años, siendo uno de los animales más longevos."
-    },
-    {
-      "id": 344,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos kilómetros puede recorrer un albatros en un solo vuelo?",
-      "respuesta": 16000,
-      "tolerancia": 1000,
-      "informacion": "Un albatros puede recorrer hasta 16,000 km en un solo vuelo sin aterrizar."
-    },
-    {
-      "id": 345,
-      "categoria": "Naturaleza",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años puede vivir un erizo de mar rojo?",
-      "respuesta": 200,
-      "tolerancia": 20,
-      "informacion": "El erizo de mar rojo puede vivir más de 200 años."
     },
     {
       "id": 346,
@@ -3655,15 +3457,6 @@
       "informacion": "Nadia Comaneci logró el primer 10 perfecto en los Juegos Olímpicos de 1976 a los 14 años."
     },
     {
-      "id": 407,
-      "categoria": "Deporte",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos goles anotó Pelé en la Copa del Mundo?",
-      "respuesta": 12,
-      "tolerancia": 2,
-      "informacion": "Pelé anotó 12 goles en total en las Copas del Mundo, consolidándose como uno de los mejores."
-    },
-    {
       "id": 408,
       "categoria": "Cultura Pop",
       "tipo": "Aproximacion",
@@ -3934,15 +3727,6 @@
       "informacion": "La Primera Guerra Mundial comenzó en 1914 tras el asesinato del archiduque Francisco Fernando."
     },
     {
-      "id": 438,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años duró la Guerra de los Cien Años?",
-      "respuesta": 116,
-      "tolerancia": 23,
-      "informacion": "La Guerra de los Cien Años duró en realidad 116 años, de 1337 a 1453."
-    },
-    {
       "id": 439,
       "categoria": "Cultura Pop",
       "tipo": "Aproximacion",
@@ -3950,15 +3734,6 @@
       "respuesta": 1776,
       "tolerancia": 14,
       "informacion": "La Declaración de Independencia de Estados Unidos se firmó el 4 de julio de 1776."
-    },
-    {
-      "id": 440,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años duró el Imperio Romano?",
-      "respuesta": 507,
-      "tolerancia": 101,
-      "informacion": "El Imperio Romano duró aproximadamente 507 años, desde el 27 a.C. hasta el 476 d.C."
     },
     {
       "id": 441,
@@ -3970,15 +3745,6 @@
       "informacion": "El Muro de Berlín cayó el 9 de noviembre de 1989, marcando el fin de la Guerra Fría."
     },
     {
-      "id": 442,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años duró la construcción de la Gran Muralla China?",
-      "respuesta": 2000,
-      "tolerancia": 400,
-      "informacion": "La construcción de la Gran Muralla China se extendió por aproximadamente 2000 años."
-    },
-    {
       "id": 443,
       "categoria": "Cultura Pop",
       "tipo": "Aproximacion",
@@ -3988,24 +3754,6 @@
       "informacion": "Cristóbal Colón descubrió América el 12 de octubre de 1492."
     },
     {
-      "id": 444,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años duró la Revolución Francesa?",
-      "respuesta": 10,
-      "tolerancia": 2,
-      "informacion": "La Revolución Francesa duró 10 años, desde 1789 hasta 1799."
-    },
-    {
-      "id": 445,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la ciudad de Roma?",
-      "respuesta": 753,
-      "tolerancia": 151,
-      "informacion": "Según la tradición, Roma fue fundada en el año 753 a.C. por Rómulo y Remo."
-    },
-    {
       "id": 446,
       "categoria": "Historia",
       "tipo": "Aproximacion",
@@ -4013,24 +3761,6 @@
       "respuesta": 276,
       "tolerancia": 55,
       "informacion": "La dinastía Ming gobernó China durante 276 años, desde 1368 hasta 1644."
-    },
-    {
-      "id": 447,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año comenzó la Revolución Industrial?",
-      "respuesta": 1760,
-      "tolerancia": 20,
-      "informacion": "La Revolución Industrial comenzó en Inglaterra alrededor de 1760."
-    },
-    {
-      "id": 448,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años duró la Guerra Fría?",
-      "respuesta": 44,
-      "tolerancia": 9,
-      "informacion": "La Guerra Fría duró 44 años, desde 1947 hasta 1991."
     },
     {
       "id": 449,
@@ -4276,15 +4006,6 @@
       "informacion": "El primer fósil de dinosaurio fue descubierto en 1824 por William Buckland."
     },
     {
-      "id": 476,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años puede vivir un árbol de secuoya?",
-      "respuesta": 3200,
-      "tolerancia": 640,
-      "informacion": "Las secuoyas son los árboles más longevos, con algunos ejemplares que superan los 3200 años."
-    },
-    {
       "id": 477,
       "categoria": "Cultura Pop",
       "tipo": "Aproximacion",
@@ -4328,15 +4049,6 @@
       "respuesta": 32,
       "tolerancia": 6,
       "informacion": "El terremoto de Sumatra en 2004 tuvo réplicas que duraron 32 días."
-    },
-    {
-      "id": 482,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos metros de altura tiene la cascada más alta del mundo?",
-      "respuesta": 979,
-      "tolerancia": 196,
-      "informacion": "El Salto Ángel en Venezuela mide 979 metros de altura."
     },
     {
       "id": 483,
@@ -4501,15 +4213,6 @@
       "informacion": "Una lata de aluminio tarda aproximadamente 200 años en degradarse."
     },
     {
-      "id": 501,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos metros de altura tiene el árbol más alto del mundo?",
-      "respuesta": 116,
-      "tolerancia": 23,
-      "informacion": "El árbol Hyperion en California mide 116 metros de altura."
-    },
-    {
       "id": 502,
       "categoria": "Historia",
       "tipo": "Aproximacion",
@@ -4607,15 +4310,6 @@
       "respuesta": 700,
       "tolerancia": 140,
       "informacion": "Un árbol de manzana necesita aproximadamente 700 litros de agua para producir 1 kg de manzanas."
-    },
-    {
-      "id": 513,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años puede vivir una ballena boreal?",
-      "respuesta": 200,
-      "tolerancia": 40,
-      "informacion": "La ballena boreal puede vivir más de 200 años."
     },
     {
       "id": 514,
@@ -5869,276 +5563,6 @@
       "informacion": "El Club Ciclista Buenos Aires fue el primero en el país."
     },
     {
-      "id": 653,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la primera estancia en Argentina?",
-      "respuesta": 1580,
-      "tolerancia": 5,
-      "informacion": "La Estancia Santa Catalina, en Córdoba, es considerada la primera estancia del país."
-    },
-    {
-      "id": 654,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se inauguró el primer ferrocarril en Argentina?",
-      "respuesta": 1857,
-      "tolerancia": 5,
-      "informacion": "El Ferrocarril del Oeste fue el primero en operar, conectando Buenos Aires con Flores."
-    },
-    {
-      "id": 655,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer parque nacional de Argentina?",
-      "respuesta": 1934,
-      "tolerancia": 5,
-      "informacion": "El Parque Nacional Nahuel Huapi fue el primero en crearse."
-    },
-    {
-      "id": 656,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la primera universidad de Argentina?",
-      "respuesta": 1613,
-      "tolerancia": 5,
-      "informacion": "La Universidad Nacional de Córdoba es la más antigua del país."
-    },
-    {
-      "id": 657,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de fútbol en Argentina?",
-      "respuesta": 1867,
-      "tolerancia": 5,
-      "informacion": "El Buenos Aires Cricket Club fue el primero en practicar fútbol en el país."
-    },
-    {
-      "id": 658,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la primera biblioteca pública de Argentina?",
-      "respuesta": 1810,
-      "tolerancia": 5,
-      "informacion": "La Biblioteca Pública de Buenos Aires fue creada por Mariano Moreno."
-    },
-    {
-      "id": 659,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer diario de Argentina?",
-      "respuesta": 1810,
-      "tolerancia": 5,
-      "informacion": "\"La Gazeta de Buenos Ayres\" fue el primer periódico del país, fundado por Mariano Moreno."
-    },
-    {
-      "id": 660,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer museo de Argentina?",
-      "respuesta": 1823,
-      "tolerancia": 5,
-      "informacion": "El Museo de Ciencias Naturales de La Plata fue el primero en el país."
-    },
-    {
-      "id": 661,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer zoológico de Argentina?",
-      "respuesta": 1888,
-      "tolerancia": 5,
-      "informacion": "El Zoológico de Buenos Aires fue el primero en el país."
-    },
-    {
-      "id": 662,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la primera cervecería de Argentina?",
-      "respuesta": 1860,
-      "tolerancia": 5,
-      "informacion": "La Cervecería Quilmes es la más antigua del país, fundada en 1860."
-    },
-    {
-      "id": 663,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer teatro de Argentina?",
-      "respuesta": 1757,
-      "tolerancia": 5,
-      "informacion": "El Teatro de la Ranchería, en Buenos Aires, fue el primero en el país."
-    },
-    {
-      "id": 664,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer banco de Argentina?",
-      "respuesta": 1822,
-      "tolerancia": 5,
-      "informacion": "El Banco de la Provincia de Buenos Aires fue el primero en el país."
-    },
-    {
-      "id": 665,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer sindicato de Argentina?",
-      "respuesta": 1857,
-      "tolerancia": 5,
-      "informacion": "La Sociedad Tipográfica Bonaerense fue el primer sindicato del país."
-    },
-    {
-      "id": 666,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer hospital de Argentina?",
-      "respuesta": 1745,
-      "tolerancia": 5,
-      "informacion": "El Hospital de Mujeres, en Córdoba, fue el primero en el país."
-    },
-    {
-      "id": 667,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de ajedrez de Argentina?",
-      "respuesta": 1857,
-      "tolerancia": 5,
-      "informacion": "El Club de Ajedrez de Buenos Aires fue el primero en el país."
-    },
-    {
-      "id": 668,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer observatorio astronómico de Argentina?",
-      "respuesta": 1882,
-      "tolerancia": 5,
-      "informacion": "El Observatorio Astronómico de La Plata fue el primero en el país."
-    },
-    {
-      "id": 669,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de golf de Argentina?",
-      "respuesta": 1892,
-      "tolerancia": 5,
-      "informacion": "El Buenos Aires Golf Club fue el primero en el país."
-    },
-    {
-      "id": 670,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de rugby de Argentina?",
-      "respuesta": 1886,
-      "tolerancia": 5,
-      "informacion": "El Buenos Aires Football Club fue el primero en practicar rugby en el país."
-    },
-    {
-      "id": 671,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de tenis de Argentina?",
-      "respuesta": 1892,
-      "tolerancia": 5,
-      "informacion": "El Buenos Aires Lawn Tennis Club fue el primero en el país."
-    },
-    {
-      "id": 672,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de natación de Argentina?",
-      "respuesta": 1886,
-      "tolerancia": 5,
-      "informacion": "El Club de Gimnasia y Esgrima de Buenos Aires fue el primero en tener una piscina."
-    },
-    {
-      "id": 673,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de automovilismo de Argentina?",
-      "respuesta": 1904,
-      "tolerancia": 5,
-      "informacion": "El Automóvil Club Argentino fue el primero en el país."
-    },
-    {
-      "id": 674,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de aviación de Argentina?",
-      "respuesta": 1908,
-      "tolerancia": 5,
-      "informacion": "El Aero Club Argentino fue el primero en el país."
-    },
-    {
-      "id": 675,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de polo de Argentina?",
-      "respuesta": 1888,
-      "tolerancia": 5,
-      "informacion": "El Hurlingham Club fue el primero en practicar polo en el país."
-    },
-    {
-      "id": 676,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de hockey de Argentina?",
-      "respuesta": 1908,
-      "tolerancia": 5,
-      "informacion": "El Belgrano Athletic Club fue el primero en practicar hockey en el país."
-    },
-    {
-      "id": 677,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de básquetbol de Argentina?",
-      "respuesta": 1912,
-      "tolerancia": 5,
-      "informacion": "El Hindú Club fue el primero en practicar básquetbol en el país."
-    },
-    {
-      "id": 678,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de vóley de Argentina?",
-      "respuesta": 1914,
-      "tolerancia": 5,
-      "informacion": "El Club Atlético Estudiantes fue el primero en practicar vóley en el país."
-    },
-    {
-      "id": 679,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de boxeo de Argentina?",
-      "respuesta": 1903,
-      "tolerancia": 5,
-      "informacion": "El Club Atlético River Plate fue el primero en practicar boxeo en el país."
-    },
-    {
-      "id": 680,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de esgrima de Argentina?",
-      "respuesta": 1899,
-      "tolerancia": 5,
-      "informacion": "El Club de Gimnasia y Esgrima de Buenos Aires fue el primero en el país."
-    },
-    {
-      "id": 681,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de atletismo de Argentina?",
-      "respuesta": 1902,
-      "tolerancia": 5,
-      "informacion": "El Club Atlético River Plate fue el primero en practicar atletismo en el país."
-    },
-    {
-      "id": 682,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de ciclismo de Argentina?",
-      "respuesta": 1893,
-      "tolerancia": 5,
-      "informacion": "El Club Ciclista Buenos Aires fue el primero en el país."
-    },
-    {
       "id": 683,
       "categoria": "Cultura Pop",
       "tipo": "Aproximacion",
@@ -6155,258 +5579,6 @@
       "respuesta": 1961,
       "tolerancia": 5,
       "informacion": "El Festival Nacional de Folclore de Cosquín se realiza desde 1961."
-    },
-    {
-      "id": 685,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se inauguró el Glaciar Perito Moreno como atracción turística?",
-      "respuesta": 1937,
-      "tolerancia": 5,
-      "informacion": "El Glaciar Perito Moreno es uno de los destinos turísticos más importantes de Argentina."
-    },
-    {
-      "id": 686,
-      "categoria": "Deporte",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la Asociación del Fútbol Argentino (AFA)?",
-      "respuesta": 1893,
-      "tolerancia": 5,
-      "informacion": "La AFA es una de las asociaciones de fútbol más antiguas del mundo."
-    },
-    {
-      "id": 687,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se creó el Gauchito Gil como figura popular?",
-      "respuesta": 1878,
-      "tolerancia": 5,
-      "informacion": "El Gauchito Gil es una figura legendaria de la cultura argentina."
-    },
-    {
-      "id": 688,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Instituto Nacional de la Yerba Mate?",
-      "respuesta": 1940,
-      "tolerancia": 5,
-      "informacion": "El Instituto promueve el consumo y la producción de yerba mate en Argentina."
-    },
-    {
-      "id": 689,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se creó el tango como Patrimonio Cultural de la Humanidad?",
-      "respuesta": 2009,
-      "tolerancia": 5,
-      "informacion": "El tango fue declarado Patrimonio Cultural de la Humanidad por la UNESCO."
-    },
-    {
-      "id": 690,
-      "categoria": "Deporte",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Club Atlético River Plate?",
-      "respuesta": 1901,
-      "tolerancia": 5,
-      "informacion": "River Plate es uno de los clubes de fútbol más importantes de Argentina."
-    },
-    {
-      "id": 691,
-      "categoria": "Deporte",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Club Atlético Boca Juniors?",
-      "respuesta": 1905,
-      "tolerancia": 5,
-      "informacion": "Boca Juniors es uno de los clubes de fútbol más populares de Argentina."
-    },
-    {
-      "id": 692,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Instituto Geográfico Nacional?",
-      "respuesta": 1879,
-      "tolerancia": 5,
-      "informacion": "El Instituto es responsable de la cartografía y la geografía en Argentina."
-    },
-    {
-      "id": 693,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Mercado Central de Buenos Aires?",
-      "respuesta": 1889,
-      "tolerancia": 5,
-      "informacion": "El Mercado Central es un importante centro de distribución de alimentos."
-    },
-    {
-      "id": 694,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Museo Nacional de Bellas Artes?",
-      "respuesta": 1896,
-      "tolerancia": 5,
-      "informacion": "Es uno de los museos de arte más importantes de América Latina."
-    },
-    {
-      "id": 695,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la Biblioteca Nacional de Argentina?",
-      "respuesta": 1810,
-      "tolerancia": 5,
-      "informacion": "Es una de las bibliotecas más importantes del país."
-    },
-    {
-      "id": 696,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Zoológico de Buenos Aires?",
-      "respuesta": 1888,
-      "tolerancia": 5,
-      "informacion": "Hoy es el Ecoparque, un espacio de conservación ambiental."
-    },
-    {
-      "id": 697,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Banco de la Nación Argentina?",
-      "respuesta": 1891,
-      "tolerancia": 5,
-      "informacion": "Es el banco más grande de Argentina."
-    },
-    {
-      "id": 698,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Instituto Nacional de Tecnología Agropecuaria (INTA)?",
-      "respuesta": 1956,
-      "tolerancia": 5,
-      "informacion": "El INTA promueve la innovación en el sector agropecuario."
-    },
-    {
-      "id": 699,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Teatro Nacional Cervantes?",
-      "respuesta": 1921,
-      "tolerancia": 5,
-      "informacion": "Es el principal teatro nacional de Argentina."
-    },
-    {
-      "id": 700,
-      "categoria": "Ciencia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Museo de Ciencias Naturales de La Plata?",
-      "respuesta": 1884,
-      "tolerancia": 5,
-      "informacion": "Es uno de los museos de ciencias naturales más importantes de América Latina."
-    },
-    {
-      "id": 701,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Parque Nacional Iguazú?",
-      "respuesta": 1934,
-      "tolerancia": 5,
-      "informacion": "Alberga las famosas Cataratas del Iguazú, una de las maravillas naturales del mundo."
-    },
-    {
-      "id": 702,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Instituto Nacional de Estadística y Censos (INDEC)?",
-      "respuesta": 1968,
-      "tolerancia": 5,
-      "informacion": "El INDEC es responsable de las estadísticas oficiales de Argentina."
-    },
-    {
-      "id": 703,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la primera estancia en Argentina?",
-      "respuesta": 1580,
-      "tolerancia": 5,
-      "informacion": "La Estancia Santa Catalina, en Córdoba, es considerada la primera estancia del país."
-    },
-    {
-      "id": 704,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se inauguró el primer ferrocarril en Argentina?",
-      "respuesta": 1857,
-      "tolerancia": 5,
-      "informacion": "El Ferrocarril del Oeste fue el primero en operar, conectando Buenos Aires con Flores."
-    },
-    {
-      "id": 705,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer parque nacional de Argentina?",
-      "respuesta": 1934,
-      "tolerancia": 5,
-      "informacion": "El Parque Nacional Nahuel Huapi fue el primero en crearse."
-    },
-    {
-      "id": 706,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la primera universidad de Argentina?",
-      "respuesta": 1613,
-      "tolerancia": 5,
-      "informacion": "La Universidad Nacional de Córdoba es la más antigua del país."
-    },
-    {
-      "id": 707,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer club de fútbol en Argentina?",
-      "respuesta": 1867,
-      "tolerancia": 5,
-      "informacion": "El Buenos Aires Cricket Club fue el primero en practicar fútbol en el país."
-    },
-    {
-      "id": 708,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la primera biblioteca pública de Argentina?",
-      "respuesta": 1810,
-      "tolerancia": 5,
-      "informacion": "La Biblioteca Pública de Buenos Aires fue creada por Mariano Moreno."
-    },
-    {
-      "id": 709,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer diario de Argentina?",
-      "respuesta": 1810,
-      "tolerancia": 5,
-      "informacion": "\"La Gazeta de Buenos Ayres\" fue el primer periódico del país, fundado por Mariano Moreno."
-    },
-    {
-      "id": 710,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer museo de Argentina?",
-      "respuesta": 1823,
-      "tolerancia": 5,
-      "informacion": "El Museo de Ciencias Naturales de La Plata fue el primero en el país."
-    },
-    {
-      "id": 711,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el primer zoológico de Argentina?",
-      "respuesta": 1888,
-      "tolerancia": 5,
-      "informacion": "El Zoológico de Buenos Aires fue el primero en el país."
-    },
-    {
-      "id": 712,
-      "categoria": "Geografia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la primera cervecería de Argentina?",
-      "respuesta": 1860,
-      "tolerancia": 5,
-      "informacion": "La Cervecería Quilmes es la más antigua del país, fundada en 1860."
     },
     {
       "id": 713,
@@ -6427,24 +5599,6 @@
       "informacion": "Maradona anotó el \"Gol del Siglo\" en el Mundial de México 1986."
     },
     {
-      "id": 715,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Club Atlético River Plate?",
-      "respuesta": 1901,
-      "tolerancia": 5,
-      "informacion": "River Plate es uno de los clubes más ganadores de Argentina y el mundo."
-    },
-    {
-      "id": 716,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Club Atlético Boca Juniors?",
-      "respuesta": 1905,
-      "tolerancia": 5,
-      "informacion": "Boca Juniors es uno de los clubes más populares y ganadores de América."
-    },
-    {
       "id": 717,
       "categoria": "Ciencia",
       "tipo": "Aproximacion",
@@ -6452,15 +5606,6 @@
       "respuesta": 1970,
       "tolerancia": 5,
       "informacion": "Leloir es el único argentino en ganar un Nobel en Ciencias."
-    },
-    {
-      "id": 718,
-      "categoria": "Deporte",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la Asociación del Fútbol Argentino (AFA)?",
-      "respuesta": 1893,
-      "tolerancia": 5,
-      "informacion": "La AFA es una de las asociaciones de fútbol más antiguas del mundo."
     },
     {
       "id": 719,
@@ -6479,87 +5624,6 @@
       "respuesta": 1908,
       "tolerancia": 5,
       "informacion": "El Teatro Colón es uno de los teatros de ópera más importantes del mundo."
-    },
-    {
-      "id": 721,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Parque Nacional Nahuel Huapi?",
-      "respuesta": 1934,
-      "tolerancia": 5,
-      "informacion": "Fue el primer parque nacional de Argentina."
-    },
-    {
-      "id": 722,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó la Universidad de Buenos Aires (UBA)?",
-      "respuesta": 1821,
-      "tolerancia": 5,
-      "informacion": "La UBA es la universidad más prestigiosa de Argentina y una de las mejores de América Latina."
-    },
-    {
-      "id": 723,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Mercado de San Telmo?",
-      "respuesta": 1897,
-      "tolerancia": 5,
-      "informacion": "El Mercado de San Telmo es un ícono histórico de Buenos Aires."
-    },
-    {
-      "id": 724,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Festival de Cosquín?",
-      "respuesta": 1961,
-      "tolerancia": 5,
-      "informacion": "Es el festival de folclore más importante de Argentina."
-    },
-    {
-      "id": 725,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Instituto Nacional de la Yerba Mate?",
-      "respuesta": 1940,
-      "tolerancia": 5,
-      "informacion": "El Instituto promueve el consumo y la producción de yerba mate en Argentina."
-    },
-    {
-      "id": 726,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Banco de la Nación Argentina?",
-      "respuesta": 1891,
-      "tolerancia": 5,
-      "informacion": "Es el banco más grande de Argentina."
-    },
-    {
-      "id": 727,
-      "categoria": "Ciencia",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Museo de Ciencias Naturales de La Plata?",
-      "respuesta": 1884,
-      "tolerancia": 5,
-      "informacion": "Es uno de los museos de ciencias naturales más importantes de América Latina."
-    },
-    {
-      "id": 728,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Parque Nacional Iguazú?",
-      "respuesta": 1934,
-      "tolerancia": 5,
-      "informacion": "Alberga las famosas Cataratas del Iguazú, una de las maravillas naturales del mundo."
-    },
-    {
-      "id": 729,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿En qué año se fundó el Instituto Nacional de Estadística y Censos (INDEC)?",
-      "respuesta": 1968,
-      "tolerancia": 5,
-      "informacion": "El INDEC es responsable de las estadísticas oficiales de Argentina."
     },
     {
       "id": 730,
@@ -7534,15 +6598,6 @@
       "informacion": "División, suma y multiplicación."
     },
     {
-      "id": 838,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años tiene el árbol más antiguo del mundo?",
-      "respuesta": 4850,
-      "tolerancia": 10,
-      "informacion": "\"Matusalén\", un pino bristlecone en California, tiene aproximadamente 4850 años."
-    },
-    {
       "id": 839,
       "categoria": "Cultura Pop",
       "tipo": "Aproximacion",
@@ -7568,24 +6623,6 @@
       "respuesta": 30,
       "tolerancia": 5,
       "informacion": "Una araña puede producir hasta 30 km de hilo en su vida."
-    },
-    {
-      "id": 842,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos años tiene el libro más antiguo del mundo?",
-      "respuesta": 2300,
-      "tolerancia": 100,
-      "informacion": "El \"Libro de los Muertos\" egipcio tiene aproximadamente 2300 años."
-    },
-    {
-      "id": 843,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos días puede sobrevivir un tardígrado sin agua?",
-      "respuesta": 30,
-      "tolerancia": 5,
-      "informacion": "Los tardígrados pueden sobrevivir hasta 30 años sin agua."
     },
     {
       "id": 844,
@@ -7703,15 +6740,6 @@
       "respuesta": 3500,
       "tolerancia": 100,
       "informacion": "El árbol de ginkgo más antiguo tiene aproximadamente 3500 años."
-    },
-    {
-      "id": 857,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos litros de agua puede almacenar un cactus gigante?",
-      "respuesta": 3000,
-      "tolerancia": 500,
-      "informacion": "Un cactus saguaro puede almacenar hasta 3000 litros de agua."
     },
     {
       "id": 858,
@@ -7919,105 +6947,6 @@
       "respuesta": 36,
       "tolerancia": 1,
       "informacion": "Los fósiles de ballenas más antiguos tienen aproximadamente 36 millones de años."
-    },
-    {
-      "id": 881,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de dinosaurio más antiguo encontrado?",
-      "respuesta": 230,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de dinosaurios más antiguos tienen aproximadamente 230 millones de años."
-    },
-    {
-      "id": 882,
-      "categoria": "Cultura Pop",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de km² de hielo hay en la Antártida?",
-      "respuesta": 14,
-      "tolerancia": 1,
-      "informacion": "La Antártida tiene aproximadamente 14 millones de km² de hielo."
-    },
-    {
-      "id": 883,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de reptil más antiguo encontrado?",
-      "respuesta": 310,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de reptiles más antiguos tienen aproximadamente 310 millones de años."
-    },
-    {
-      "id": 884,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de crustáceo más antiguo encontrado?",
-      "respuesta": 500,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de crustáceos más antiguos tienen aproximadamente 500 millones de años."
-    },
-    {
-      "id": 885,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de anfibio más antiguo encontrado?",
-      "respuesta": 370,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de anfibios más antiguos tienen aproximadamente 370 millones de años."
-    },
-    {
-      "id": 886,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de pez más antiguo encontrado?",
-      "respuesta": 530,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de peces más antiguos tienen aproximadamente 530 millones de años."
-    },
-    {
-      "id": 887,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de mamífero más antiguo encontrado?",
-      "respuesta": 160,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de mamíferos más antiguos tienen aproximadamente 160 millones de años."
-    },
-    {
-      "id": 888,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de ave más antiguo encontrado?",
-      "respuesta": 150,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de aves más antiguos tienen aproximadamente 150 millones de años."
-    },
-    {
-      "id": 889,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de reptil más antiguo encontrado?",
-      "respuesta": 310,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de reptiles más antiguos tienen aproximadamente 310 millones de años."
-    },
-    {
-      "id": 890,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de insecto más antiguo encontrado?",
-      "respuesta": 400,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de insectos más antiguos tienen aproximadamente 400 millones de años."
-    },
-    {
-      "id": 891,
-      "categoria": "Historia",
-      "tipo": "Aproximacion",
-      "texto": "¿Cuántos millones de años tiene el fósil de planta más antiguo encontrado?",
-      "respuesta": 470,
-      "tolerancia": 10,
-      "informacion": "Los fósiles de plantas más antiguos tienen aproximadamente 470 millones de años."
     },
     {
       "id": 1781716338090,
@@ -8585,5 +7514,10 @@
       "real": "",
       "informacion": "Simone Biles ha acumulado 35 medallas en Campeonatos Mundiales (incluyendo 23 de oro), siendo la gimnasta más condecorada de la historia."
     }
-  ]
+  ],
+  "_meta": {
+    "updatedAt": 1798551918160,
+    "preguntas": 829,
+    "portable": true
+  }
 }

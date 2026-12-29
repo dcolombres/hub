@@ -318,12 +318,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return;
             }
             userName = name;
-            const admins = ['admin', 'clarigp', 'clari', 'diego', 'moro'];
-            userRole = (window.MOROGAMES_IS_WEB || admins.includes(name.toLowerCase())) ? 'admin' : 'player';
+            const isAdmin = window.MoroGamesAdmin
+                ? MoroGamesAdmin.isAdminName(name)
+                : ['admin', 'clarigp', 'clari', 'diego', 'moro'].includes(name.toLowerCase());
+            userRole = isAdmin ? 'admin' : 'player';
             
             loginScreen.style.display = 'none';
             mainContent.style.display = 'block';
-            welcomeMessage.textContent = `¡Hola, ${userName}!`;
+            welcomeMessage.textContent = '¡Hola, ' + userName + '!';
             
             if (userRole === 'admin') {
                 adminAccess.style.display = 'block';
@@ -825,6 +827,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             table.style.width = '100%';
             table.style.borderCollapse = 'collapse';
             
+            const esc = (window.MoroGamesText && MoroGamesText.escapeHtml) ? MoroGamesText.escapeHtml : (v) => String(v ?? '');
             table.innerHTML = `
                 <thead>
                     <tr style="border-bottom: 2px solid var(--primary-color);">
@@ -840,9 +843,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                         return `
                         <tr style="border-bottom: 1px solid #eee;">
                             <td style="padding: 10px;">${medal}</td>
-                            <td style="padding: 10px; font-weight: bold;">${r.name}</td>
-                            <td style="padding: 10px; text-align: right; color: var(--magenta); font-weight: 900;">${r.score}</td>
-                            <td style="padding: 10px; text-align: right; font-size: 0.8rem; color: #666;">${r.date}</td>
+                            <td style="padding: 10px; font-weight: bold;">${esc(r.name)}</td>
+                            <td style="padding: 10px; text-align: right; color: var(--magenta); font-weight: 900;">${esc(r.score)}</td>
+                            <td style="padding: 10px; text-align: right; font-size: 0.8rem; color: #666;">${esc(r.date)}</td>
                         </tr>
                         `;
                     }).join('')}

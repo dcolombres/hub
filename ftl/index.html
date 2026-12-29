@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Find The Location - Pro</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="../shared/fonts.css"/>
     <link rel="stylesheet" href="../shared/tokens.css"/>
     <link rel="stylesheet" href="../shared/icons.css"/>
     <link rel="stylesheet" href="../shared/shell.css"/>
     <link rel="stylesheet" href="assets/leaflet.css"/>
     <script src="../shared/mode.js"></script>
+    <script src="../shared/text.js"></script>
     
     <style>
         :root {
@@ -324,6 +324,9 @@
 
         /* Leaflet Customizations */
         .leaflet-container { font-family: inherit; }
+        [data-theme="dark"][data-map-style="osm"] .leaflet-tile-pane {
+            filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+        }
         .line-correct { stroke: var(--accent-color); stroke-dasharray: 5, 5; animation: dash 2s linear infinite; }
         @keyframes dash { to { stroke-dashoffset: -20; } }
     </style>
@@ -337,7 +340,6 @@
     </button>
 
     <div class="mg-float-actions" style="top:1rem; right:1rem;">
-      <a class="mg-icon-btn mg-icon-btn--light" href="admin.html" title="Administración" aria-label="Administración"><span class="mg-ico mg-ico-cog"></span></a>
       <a class="mg-icon-btn mg-icon-btn--light" href="../index.html" title="Volver al Hub" aria-label="Volver al Hub"><span class="mg-ico mg-ico-home"></span></a>
     </div>
 
@@ -399,6 +401,7 @@
             </div>
             
             <button class="btn" onclick="startGame()">Comenzar Aventura</button>
+            <p style="margin-top:1rem; text-align:center;"><a href="admin.html" style="font-size:.75rem; color:var(--text-muted);">Admin</a></p>
         </div>
     </main>
 

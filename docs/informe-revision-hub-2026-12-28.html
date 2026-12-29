@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Informe de revisión — MoroGames Hub — 28 dic 2026</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm 20mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "PT Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: #1a2332;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+    h1 { font-size: 20pt; margin: 0 0 4px; letter-spacing: -0.02em; }
+    h2 {
+      font-size: 13pt;
+      margin: 16px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #1a2332;
+    }
+    h3 { font-size: 11pt; margin: 14px 0 6px; }
+    p { margin: 0 0 8px; }
+    .kicker {
+      font-size: 9pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4b5870;
+      margin-bottom: 6px;
+    }
+    .meta { color: #4b5870; font-size: 9.5pt; margin-bottom: 14px; }
+    .banner {
+      border: 1px solid #b42318;
+      background: #fef3f2;
+      padding: 10px 12px;
+      margin: 12px 0 16px;
+    }
+    .banner strong { color: #b42318; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 9.4pt;
+    }
+    th, td {
+      border: 1px solid #d0d7e2;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef2f7; font-weight: 700; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    ul { margin: 4px 0 10px 18px; padding: 0; }
+    li { margin: 0 0 4px; }
+    .small { font-size: 9pt; color: #4b5870; }
+    .footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #d0d7e2;
+      font-size: 8.5pt;
+      color: #4b5870;
+    }
+    .keep { break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <div class="kicker">MoroGames · Documento interno</div>
+  <h1>Informe de revisión del Hub</h1>
+  <p class="meta">
+    Fecha: 28 de diciembre de 2026<br/>
+    Alcance: repositorio local <code>/Users/dcolom/HUB</code>, smoke test en servidor local<br/>
+    Autor de la revisión: Grok, a pedido de Diego Colombres<br/>
+    Estado del repo al revisar: rama <code>main</code>, un commit (<code>ec20b35</code>, 6 ago 2026), working tree limpio, al día con <code>origin/main</code>
+  </p>
+
+  <div class="banner">
+    <strong>Hallazgo principal.</strong>
+    Find the Location abre, pero el mapa queda ilegible: las teselas de CARTO muestran “API KEY REQUIRED”.
+    Casi Casi y Tutti Quanti sí arrancan. El portal del hub carga las tres tarjetas y los récords de archivo.
+  </div>
+
+  <h2>1. Resumen ejecutivo</h2>
+  <p>
+    MoroGames Hub es un portal estático de tres juegos: Casi Casi (trivia), Find the Location (mapa)
+    y Tutti Quanti (abecedario). Corre sin build, en modo web (HTTP/HTTPS, pensado para cPanel con
+    HTTP Auth) o portable (USB / <code>file://</code>).
+  </p>
+  <p>
+    El hub como pantalla de entrada está usable y visualmente coherente. El bloqueo operativo es el mapa
+    de FTL. El bloqueo de confianza es el panel de administración de Tutti Quanti, que abre sin contraseña.
+    Hay además deuda de datos en Casi Casi (preguntas duplicadas) y de presentación en el ranking del hub.
+  </p>
+
+  <h2>2. Método</h2>
+  <ul>
+    <li>Lectura de README, DEPLOY, código del hub, modo web/portable, admins y bases <code>db.js</code>.</li>
+    <li>Conteo y control de calidad de las tres bases.</li>
+    <li>Smoke test en Chrome local: hub, arranque de cada juego, pantallas de admin.</li>
+    <li>No se modificó código de juego durante la revisión. Este informe deja asentado ese diagnóstico.</li>
+  </ul>
+
+  <h2>3. Inventario</h2>
+  <table>
+    <thead>
+      <tr><th>Pieza</th><th>Contenido</th><th>Tamaño / nota</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Hub</td><td>Tres tarjetas, récords, ayuda, modo web/portable</td><td><code>index.html</code> + <code>shared/</code></td></tr>
+      <tr><td>Casi Casi</td><td>948 preguntas, 6 categorías, 3 modalidades</td><td><code>db.js</code> 299 KB; 100 % tipo Aproximación</td></tr>
+      <tr><td>Find the Location</td><td>663 lugares, 5 categorías, 3 dificultades</td><td><code>db.js</code> 99 KB; Leaflet local + teselas CARTO</td></tr>
+      <tr><td>Tutti Quanti</td><td>21.716 palabras, 180 subcategorías</td><td><code>db.js</code> 2,7 MB; 11.452 palabras únicas</td></tr>
+      <tr><td>Publicación</td><td>Zip para cPanel, HTTP Auth, HTTPS</td><td><code>scripts/package-web.sh</code>, <code>DEPLOY.md</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Casi Casi — preguntas por categoría</h3>
+  <table>
+    <thead><tr><th>Categoría</th><th class="num">Preguntas</th></tr></thead>
+    <tbody>
+      <tr><td>Cultura Pop</td><td class="num">356</td></tr>
+      <tr><td>Historia</td><td class="num">205</td></tr>
+      <tr><td>Geografía</td><td class="num">115</td></tr>
+      <tr><td>Ciencia</td><td class="num">105</td></tr>
+      <tr><td>Deporte</td><td class="num">93</td></tr>
+      <tr><td>Naturaleza</td><td class="num">74</td></tr>
+      <tr><td><strong>Total</strong></td><td class="num"><strong>948</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="small">IDs únicos: 948. Textos únicos: 829. Hay 97 textos repetidos (119 copias extra).</p>
+
+  <h3>Find the Location — lugares por categoría</h3>
+  <table>
+    <thead><tr><th>Categoría</th><th class="num">Lugares</th><th>Fácil</th><th>Medio</th><th>Difícil</th></tr></thead>
+    <tbody>
+      <tr><td>Ciudades más pobladas</td><td class="num">148</td><td>40</td><td>65</td><td>43</td></tr>
+      <tr><td>Lugares históricos</td><td class="num">145</td><td>25</td><td>14</td><td>106</td></tr>
+      <tr><td>Capitales del mundo</td><td class="num">139</td><td>39</td><td>51</td><td>49</td></tr>
+      <tr><td>Maravillas naturales</td><td class="num">131</td><td>25</td><td>35</td><td>71</td></tr>
+      <tr><td>Monumentos famosos</td><td class="num">100</td><td>21</td><td>49</td><td>30</td></tr>
+      <tr><td><strong>Total</strong></td><td class="num"><strong>663</strong></td><td>150</td><td>214</td><td>299</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Monumentos está justo en el mínimo documentado de 100. Coordenadas dentro de rango. 18 nombres aparecen en dos categorías (por ejemplo Tokio en Capitales y en Ciudades).</p>
+
+  <h3>Tutti Quanti — diccionario</h3>
+  <table>
+    <thead><tr><th>Dato</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>Palabras</td><td>21.716 (todas activas)</td></tr>
+      <tr><td>Palabras únicas</td><td>11.452</td></tr>
+      <tr><td>Subcategorías completas 24/24 (A–Z sin Ñ, W, X)</td><td>131</td></tr>
+      <tr><td>Subcategorías Party con palabras</td><td>11</td></tr>
+      <tr><td>Subcategorías Party vacías (invención libre)</td><td>49</td></tr>
+      <tr><td>Espacios o guiones en palabras</td><td>0</td></tr>
+      <tr><td>Letra de ficha distinta de la inicial</td><td>0</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Smoke test (28 dic 2026)</h2>
+  <table>
+    <thead><tr><th>Superficie</th><th>Resultado</th><th>Observación</th></tr></thead>
+    <tbody>
+      <tr><td>Hub</td><td>Carga</td><td>Tres tarjetas, récords de <code>records.js</code>, modal de bienvenida. Desktop y viewport angosto.</td></tr>
+      <tr><td>Casi Casi</td><td>Jugable</td><td>Carrera arranca. Primera pregunta de Geografía con teclado numérico.</td></tr>
+      <tr><td>Find the Location</td><td>Mapa bloqueado</td><td>Pide “Recife”. Leaflet monta 24 teselas; todas muestran “API KEY REQUIRED”.</td></tr>
+      <tr><td>Tutti Quanti</td><td>Jugable</td><td>Diccionario en memoria: 21.716 palabras. Entra con cualquier nombre.</td></tr>
+      <tr><td>Admin Casi Casi</td><td>Pide clave</td><td>La clave está en el JS: <code>admin</code>.</td></tr>
+      <tr><td>Admin FTL</td><td>Pide clave</td><td>La clave está en el HTML: <code>admin</code>.</td></tr>
+      <tr><td>Admin Tutti Quanti</td><td>Abierto</td><td>Entra directo al Panel de Control, sin clave.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Hallazgos</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Prioridad</th><th>Tema</th><th>Dónde</th><th>Impacto</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>H1</td><td>Alta</td>
+        <td>Teselas CARTO piden API key</td>
+        <td><code>ftl/app.js</code></td>
+        <td>FTL queda injugable en web y en USB con red.</td>
+      </tr>
+      <tr>
+        <td>H2</td><td>Alta</td>
+        <td>Admin TQ sin contraseña</td>
+        <td><code>tq/admin.html</code></td>
+        <td>Cualquiera edita diccionario, configuración y ranking.</td>
+      </tr>
+      <tr>
+        <td>H3</td><td>Alta</td>
+        <td>En web, todo jugador TQ es admin</td>
+        <td><code>tq/app.js</code></td>
+        <td>El botón Administración aparece con cualquier nombre.</td>
+      </tr>
+      <tr>
+        <td>H4</td><td>Media</td>
+        <td>Clave admin = <code>admin</code> en el código</td>
+        <td>Casi Casi, FTL</td>
+        <td>En el sitio publicado la cerca real es HTTP Auth. En USB la clave es trivial. El enlace Administración es visible para cualquier jugador.</td>
+      </tr>
+      <tr>
+        <td>H5</td><td>Media</td>
+        <td>Nombres de ranking se pintan con <code>innerHTML</code></td>
+        <td>Hub y los tres juegos</td>
+        <td>Un nombre con HTML se interpreta en ese navegador.</td>
+      </tr>
+      <tr>
+        <td>H6</td><td>Media</td>
+        <td>97 textos duplicados en Casi Casi</td>
+        <td><code>casi-casi/db.js</code></td>
+        <td>119 copias extra. Tres preguntas tienen respuestas distintas entre copias.</td>
+      </tr>
+      <tr>
+        <td>H7</td><td>Media</td>
+        <td>Ranking Casi Casi mezcla modalidades</td>
+        <td><code>index.html</code></td>
+        <td>Carrera, Colección y Plus-Minus se ordenan con claves distintas en una sola lista.</td>
+      </tr>
+      <tr>
+        <td>H8</td><td>Baja</td>
+        <td>FTL sin logo propio en el hub</td>
+        <td><code>index.html</code></td>
+        <td>La tarjeta usa un glifo GEO; las otras dos tienen marca.</td>
+      </tr>
+      <tr>
+        <td>H9</td><td>Baja</td>
+        <td>Récords de junio 2026</td>
+        <td><code>records.js</code></td>
+        <td>TQ muestra un puntaje −93. El hub no se actualizó desde agosto.</td>
+      </tr>
+      <tr>
+        <td>H10</td><td>Baja</td>
+        <td>Fuentes y Chart.js por CDN</td>
+        <td>HTML del hub y juegos</td>
+        <td>En USB sin red caen a system-ui. FTL ya depende de red para el mapa.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Detalle de hallazgos altos y medios</h2>
+
+  <div class="keep">
+    <h3>H1 — Mapa FTL</h3>
+    <p>
+      <code>ftl/app.js</code> pide teselas a <code>basemaps.cartocdn.com</code> según dificultad y tema
+      (Voyager, Voyager sin etiquetas, claro/oscuro sin etiquetas). El README ya indica que FTL necesita
+      internet. En el smoke test la red estaba disponible: el bloqueo es de autorización del proveedor.
+      Sin teselas usables, la mecánica de ubicar un lugar en el mapa no se puede jugar.
+    </p>
+  </div>
+
+  <div class="keep">
+    <h3>H2 y H3 — Administración de Tutti Quanti</h3>
+    <p>
+      Casi Casi y FTL muestran una pantalla de clave antes del panel. Tutti Quanti carga
+      <code>admin.html</code> directo. Además, en modo web <code>tq/app.js</code> asigna rol admin a
+      cualquier nombre; en portable solo una lista fija (<code>admin</code>, <code>clarigp</code>,
+      <code>clari</code>, <code>diego</code>, <code>moro</code>) ve el acceso. <code>DEPLOY.md</code>
+      deja asentado que la llave del sitio publicado es HTTP Auth. Dentro de esa cerca, y en USB,
+      el panel de TQ queda abierto.
+    </p>
+  </div>
+
+  <div class="keep">
+    <h3>H4 — Clave de admin en el cliente</h3>
+    <p>
+      La clave <code>admin</code> viaja en JavaScript. Sirve como cortina de uso familiar, no como
+      control de acceso. Los enlaces a Administración están en el header de Casi Casi y FTL para
+      cualquier visitante.
+    </p>
+  </div>
+
+  <div class="keep">
+    <h3>H5 — Rankings y HTML</h3>
+    <p>
+      El hub interpola <code>r.who</code> y subtítulos en plantillas HTML. Casi Casi, FTL y TQ hacen
+      lo mismo con el nombre del jugador. Los récords salen de <code>records.js</code> y de
+      <code>localStorage</code>. Conviene pintar el nombre como texto, no como HTML.
+    </p>
+  </div>
+
+  <div class="keep">
+    <h3>H6 — Duplicados en Casi Casi</h3>
+    <p>Conflictos con respuesta distinta:</p>
+    <ul>
+      <li>¿Cuántos años duró la Guerra Fría? — 45 (id 163) y 44 (id 448).</li>
+      <li>¿Cuántos años tiene el árbol más antiguo del mundo? — 5000 (id 333) y 4850 (ids 480 y 838).</li>
+      <li>¿Cuántos años puede vivir un árbol de secuoya? — 3000 (id 338) y 3200 (id 476), ambas en Cultura Pop.</li>
+    </ul>
+    <p>
+      El resto de duplicados repite el mismo texto. En una partida larga la misma pregunta puede salir
+      dos veces. El banco es 100 % Aproximación; el código todavía contempla el tipo Mas-Menos.
+    </p>
+  </div>
+
+  <div class="keep">
+    <h3>H7 — Ranking del hub para Casi Casi</h3>
+    <p>
+      El juego guarda tres listas (<code>fixed-10</code>, <code>collector</code>, <code>plusminus</code>).
+      El hub las aplana: Colección se ordena por menos preguntas y tiempo; Carrera y Plus-Minus por
+      puntaje. Hoy el archivo solo tiene un récord de Carrera (“clari”, 407), así que el defecto no
+      se nota. Con datos en las tres modalidades, la lista deja de ser comparable.
+    </p>
+  </div>
+
+  <h2>7. Lo que ya está sólido</h2>
+  <ul>
+    <li>El hub se lee bien: tres acentos, logos sobre placa clara, récords por juego.</li>
+    <li>El modo web/portable está centralizado en <code>shared/mode.js</code> y oculta el sync USB en HTTP.</li>
+    <li>El empaquetado deja fuera backups, CSV y seeds. <code>DEPLOY.md</code> cubre cPanel, HTTPS y smoke test.</li>
+    <li>Tutti Quanti respeta la regla de palabra única y tiene 131 subcategorías completas.</li>
+    <li>FTL cumple el mínimo de 100 lugares por modalidad.</li>
+    <li>En web, Tutti Quanti no cachea el diccionario de 2,7 MB en <code>localStorage</code>.</li>
+  </ul>
+
+  <div class="keep">
+    <h2>8. Conclusión</h2>
+    <p>
+      El hub puede seguir como portal privado de Casi Casi y Tutti Quanti. Find the Location necesita
+      un proveedor de teselas usable antes de volver a ofrecerlo. En paralelo, hay que cerrar el admin
+      de Tutti Quanti y alinear el modelo de administración de los tres juegos. El plan de trabajo
+      asociado ordena esas acciones.
+    </p>
+    <div class="footer">
+      MoroGames · Informe de revisión del Hub · 28 dic 2026 · Documento interno, no forma parte del zip de publicación.<br/>
+      Plan asociado: <code>docs/plan-trabajo-hub-2026-12-28.pdf</code>
+    </div>
+  </div>
+</body>
+</html>

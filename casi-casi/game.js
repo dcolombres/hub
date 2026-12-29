@@ -299,6 +299,7 @@ window.showScoreTab = (mode) => {
             valDisplay = `<span class="score-value-main">${s.score} pts</span>`;
         }
 
+        const esc = (window.MoroGamesText && MoroGamesText.escapeHtml) ? MoroGamesText.escapeHtml : (v) => String(v ?? '');
         item.innerHTML = `
             <div class="score-rank-container ${rankClass}">
                 <span class="score-rank-emoji">${rankContent}</span>
@@ -306,10 +307,10 @@ window.showScoreTab = (mode) => {
             <div class="score-details">
                 <div class="score-player-info">
                     <span class="score-mode-icon">${modeIcon}</span>
-                    <span class="score-player-name">${s.name}</span>
+                    <span class="score-player-name">${esc(s.name)}</span>
                 </div>
                 <div class="score-meta">
-                    <span class="score-date">📅 ${s.date || ""}</span>
+                    <span class="score-date">📅 ${esc(s.date || "")}</span>
                 </div>
             </div>
             <div class="score-value-container">
@@ -991,11 +992,12 @@ function showFinalResults() {
             scoreInfo = `<div style="font-size: 0.7rem; font-weight: 700; color: var(--primary);">${gameState.collectorQuestions} preguntas en ${totalTimeSec}s</div>`;
         }
 
+        const esc = (window.MoroGamesText && MoroGamesText.escapeHtml) ? MoroGamesText.escapeHtml : (v) => String(v ?? '');
         row.innerHTML = `
             <div style="display: flex; align-items: center; gap: 1rem;">
                 <span style="font-weight: 800; font-size: 1.5rem; color: var(--ink); width: 30px;">#${index + 1}</span>
                 <div style="text-align: left;">
-                    <div style="font-weight: 800; color: ${p.color}; font-size: 1.1rem;">${p.name}</div>
+                    <div style="font-weight: 800; color: ${p.color}; font-size: 1.1rem;">${esc(p.name)}</div>
                     <div style="font-size: 0.8rem; font-weight: 600; opacity: 0.7; text-transform: uppercase;">${p.cards.length} Tarjetas</div>
                     ${scoreInfo}
                 </div>
